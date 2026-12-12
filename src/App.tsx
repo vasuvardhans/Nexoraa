@@ -59,8 +59,16 @@ const TAB_TITLES: Record<NavTab, string> = {
 };
 
 export default function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      const saved = window.localStorage.getItem('nexora_theme');
+      return saved === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
   const [user, setUser] = useState<UserProfileBundle | null>(null);
+  const [restoringSession, setRestoringSession] = useState(true);
   const [showPublicReadMe, setShowPublicReadMe] = useState(false);
   const [activeTab, setActiveTab] = useState<NavTab>('overview');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -83,6 +91,11 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      window.localStorage.setItem('nexora_theme', theme);
+    } catch {
+      // Ignore storage errors in restricted iframes
+    }
   }, [theme]);
 
   const pushToast = useCallback((type: 'success' | 'error' | 'info', text: string) => {
@@ -117,6 +130,25 @@ export default function App() {
       .then((res) => setUser(res.user))
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    apiRequest<{ user: UserProfileBundle }>('/api/auth/me')
+      .then((res) => {
+        if (!active) return;
+        setUser(res.user);
+        setTimeout(refreshUnreadCounts, 50);
+      })
+      .catch(() => {
+        // Not signed in yet
+      })
+      .finally(() => {
+        if (active) setRestoringSession(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [refreshUnreadCounts]);
 
   const handleAuthenticated = (token: string, authedUser: UserProfileBundle) => {
     setAuthToken(token);
@@ -158,6 +190,17 @@ export default function App() {
     setMessagePartnerId(partnerId);
     setActiveTab('messages');
   };
+
+  if (restoringSession) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#F7F8FC] dark:bg-[#0B1020] text-slate-600 dark:text-[#9AA8BD]">
+        <div className="flex flex-col items-center gap-4">
+          <NexoraLogo />
+          <p className="text-xs">Loading your workspace...</p>
+        </div>
+      </div>
+    );
+  }
 
   // Page 1: Split-screen Authentication (or Public Read Me Guide)
   if (!user) {
@@ -418,11 +461,12 @@ export default function App() {
           )}
 
           {activeTab === 'portfolio' && (
-            <PortfolioView user={user} onUserUpdated={setUser} onToast={pushToast} />
+            <PortfolioView key={`port-${user.id}`} user={user} onUserUpdated={setUser} onToast={pushToast} />
           )}
 
           {activeTab === 'create-opportunity' && (
             <CreateOpportunityView
+              key={`create-${user.id}`}
               onPublished={() => {
                 refreshMe();
                 refreshUnreadCounts();
@@ -478,17 +522,23 @@ export default function App() {
           )}
 
           {activeTab === 'notifications' && (
-            <NotificationsView onNavigate={setActiveTab} onUnreadChange={refreshUnreadCounts} />
+            <NotificationsView
+              key={`notif-${user.id}-${refreshTick}`}
+              onNavigate={setActiveTab}
+              onUnreadChange={refreshUnreadCounts}
+            />
           )}
 
           {activeTab === 'readme' && <ReadMeView onNavigate={setActiveTab} />}
 
           {activeTab === 'settings' && (
             <SettingsView
+              key={`set-${user.id}`}
               user={user}
               theme={theme}
               onToggleTheme={toggleTheme}
               onUserUpdated={setUser}
+              onUnblocked={() => setRefreshTick((t) => t + 1)}
               onToast={pushToast}
             />
           )}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CheckCircle2, AlertCircle, X, Info } from 'lucide-react';
 
 export function NexoraLogo({ compact = false }: { compact?: boolean }) {
@@ -53,6 +53,10 @@ export function UserAvatar({
   size?: 'sm' | 'md' | 'lg' | 'xl';
 }) {
   const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [avatarUrl]);
 
   const initials = name
     .trim()

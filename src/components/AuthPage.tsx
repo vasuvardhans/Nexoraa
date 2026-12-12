@@ -282,6 +282,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                       onClick={() => {
                         setMode('forgot');
                         setErrorMsg(null);
+                        setInfoMsg(null);
                       }}
                       className="text-xs text-[#5B4CEB] dark:text-[#A78BFA] hover:underline"
                     >
@@ -480,13 +481,15 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                     Jump right in with pre-filled portfolios and active skill swaps
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setShowDemoDrawer((v) => !v)}
-                  className="text-xs font-medium text-[#5B4CEB] dark:text-[#35C9B5] hover:underline whitespace-nowrap shrink-0"
-                >
-                  {showDemoDrawer ? 'Hide list' : `See all ${demoAccounts.length}`}
-                </button>
+                {demoAccounts.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowDemoDrawer((v) => !v)}
+                    className="text-xs font-medium text-[#5B4CEB] dark:text-[#35C9B5] hover:underline whitespace-nowrap shrink-0"
+                  >
+                    {showDemoDrawer ? 'Hide list' : `See all ${demoAccounts.length}`}
+                  </button>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

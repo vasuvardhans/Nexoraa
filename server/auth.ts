@@ -77,11 +77,72 @@ export function getUserFromToken(token: string | undefined): AuthUser | null {
   };
 }
 
+const SESSION_COOKIE_NAME = 'nexora_session';
+
+function isHttpsRequest(req: Request): boolean {
+  if (req.secure) return true;
+  const proto = req.headers['x-forwarded-proto'];
+  if (typeof proto === 'string') return proto.split(',')[0].trim() === 'https';
+  return false;
+}
+
+export function setSessionCookie(req: Request, res: Response, token: string, rememberMe = false): void {
+  const maxAge = (rememberMe ? 30 : 2) * 24 * 60 * 60;
+  const parts = [
+    `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}`,
+    'Path=/',
+    'HttpOnly',
+    `Max-Age=${maxAge}`,
+  ];
+  if (isHttpsRequest(req)) {
+    parts.push('SameSite=None', 'Secure');
+  } else {
+    parts.push('SameSite=Lax');
+  }
+  res.setHeader('Set-Cookie', parts.join('; '));
+}
+
+export function clearSessionCookie(req: Request, res: Response): void {
+  const parts = [
+    `${SESSION_COOKIE_NAME}=`,
+    'Path=/',
+    'HttpOnly',
+    'Max-Age=0',
+  ];
+  if (isHttpsRequest(req)) {
+    parts.push('SameSite=None', 'Secure');
+  } else {
+    parts.push('SameSite=Lax');
+  }
+  res.setHeader('Set-Cookie', parts.join('; '));
+}
+
+function extractCookieToken(req: Request): string | undefined {
+  const raw = req.headers.cookie;
+  if (!raw) return undefined;
+  for (const part of raw.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    const key = part.slice(0, idx).trim();
+    if (key === SESSION_COOKIE_NAME) {
+      try {
+        const val = decodeURIComponent(part.slice(idx + 1).trim());
+        return val.length > 0 ? val : undefined;
+      } catch {
+        return undefined;
+      }
+    }
+  }
+  return undefined;
+}
+
 export function extractBearerToken(req: Request): string | undefined {
   const auth = req.headers.authorization;
-  if (!auth || !auth.startsWith('Bearer ')) return undefined;
-  const token = auth.slice(7).trim();
-  return token.length > 0 ? token : undefined;
+  if (auth && auth.startsWith('Bearer ')) {
+    const token = auth.slice(7).trim();
+    if (token.length > 0) return token;
+  }
+  return extractCookieToken(req);
 }
 
 export function requireAuth(req: AuthedRequest, res: Response, next: NextFunction): void {

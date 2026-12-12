@@ -151,6 +151,7 @@ export function CreateOpportunityView({
     setObjectives(`Recruit collaborators for missing skills to build ${gapResult.project_title}.`);
     setExpectedOutcome(`Ship ${gapResult.project_title} with a balanced cross-functional team.`);
     setProviderUsed(gapResult.provider);
+    setAiError(null);
     setShowEditor(true);
     setStudioMode('opportunity-builder');
     onToast('info', 'Pre-filled your Opportunity draft with your portfolio skills and filtered missing skills.');
@@ -255,7 +256,7 @@ export function CreateOpportunityView({
   const addChip = (val: string, list: string[], setter: (v: string[]) => void, clear: () => void) => {
     const cleaned = val.trim();
     if (!cleaned) return;
-    if (!list.includes(cleaned)) setter([...list, cleaned]);
+    if (!list.some((item) => item.toLowerCase() === cleaned.toLowerCase())) setter([...list, cleaned]);
     clear();
   };
 
@@ -630,11 +631,15 @@ export function CreateOpportunityView({
                                       <span className="font-mono tabular-nums text-[#0F766E] dark:text-[#35C9B5]">
                                         {cand.skill_strength}% skill match
                                       </span>
-                                      <span>·</span>
-                                      <span className="inline-flex items-center gap-0.5">
-                                        <MapPin className="w-3 h-3" />
-                                        {cand.location}
-                                      </span>
+                                      {cand.location && (
+                                        <>
+                                          <span>·</span>
+                                          <span className="inline-flex items-center gap-0.5">
+                                            <MapPin className="w-3 h-3" />
+                                            {cand.location}
+                                          </span>
+                                        </>
+                                      )}
                                     </div>
 
                                     {cand.latest_review_snippet && (
@@ -824,7 +829,8 @@ export function CreateOpportunityView({
                     <button
                       type="button"
                       onClick={() => addChip(newOfferSkill, skillsOffered, setSkillsOffered, () => setNewOfferSkill(''))}
-                      className="px-3 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs"
+                      className="px-3 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-slate-700 dark:text-[#F4F6FC] hover:border-[#5B4CEB] text-xs"
+                      aria-label="Add offered skill"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -865,7 +871,8 @@ export function CreateOpportunityView({
                     <button
                       type="button"
                       onClick={() => addChip(newNeedSkill, skillsRequired, setSkillsRequired, () => setNewNeedSkill(''))}
-                      className="px-3 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs"
+                      className="px-3 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-slate-700 dark:text-[#F4F6FC] hover:border-[#5B4CEB] text-xs"
+                      aria-label="Add required skill"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -906,7 +913,8 @@ export function CreateOpportunityView({
                     <button
                       type="button"
                       onClick={() => addChip(newResOffer, resourcesOffered, setResourcesOffered, () => setNewResOffer(''))}
-                      className="px-3 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs"
+                      className="px-3 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-slate-700 dark:text-[#F4F6FC] hover:border-[#5B4CEB] text-xs"
+                      aria-label="Add provided resource"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -947,7 +955,8 @@ export function CreateOpportunityView({
                     <button
                       type="button"
                       onClick={() => addChip(newResNeed, resourcesRequired, setResourcesRequired, () => setNewResNeed(''))}
-                      className="px-3 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs"
+                      className="px-3 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-slate-700 dark:text-[#F4F6FC] hover:border-[#5B4CEB] text-xs"
+                      aria-label="Add needed resource"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>

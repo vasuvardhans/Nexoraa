@@ -8,6 +8,7 @@ import type {
   MessageItem,
   NavTab,
   NotificationItem,
+  UserProfileBundle,
 } from '../types';
 
 interface MessagesViewProps {
@@ -65,6 +66,7 @@ export function MessagesView({
 
   useEffect(() => {
     if (!selectedPartnerId) return;
+    let active = true;
     const found = conversations.find((c) => c.partner_id === selectedPartnerId);
     if (found) {
       setSelectedPartnerMeta({
@@ -72,17 +74,36 @@ export function MessagesView({
         headline: found.partner_headline,
         isVerified: found.partner_is_verified,
       });
-    } else {
-      const fromDir = directory.find((d) => d.user_id === selectedPartnerId);
-      if (fromDir) {
-        setSelectedPartnerMeta({
-          name: fromDir.full_name,
-          headline: fromDir.headline,
-          isVerified: fromDir.is_verified,
-        });
-      }
+      return;
+    }
+    const fromDir = directory.find((d) => d.user_id === selectedPartnerId);
+    if (fromDir) {
+      setSelectedPartnerMeta({
+        name: fromDir.full_name,
+        headline: fromDir.headline,
+        isVerified: fromDir.is_verified,
+      });
+      return;
     }
 
+    apiRequest<{ user: UserProfileBundle }>(`/api/users/${selectedPartnerId}`)
+      .then((res) => {
+        if (!active) return;
+        setSelectedPartnerMeta({
+          name: res.user.full_name,
+          headline: res.user.profile.headline || res.user.category,
+          isVerified: res.user.is_verified,
+        });
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [selectedPartnerId, conversations, directory]);
+
+  useEffect(() => {
+    if (!selectedPartnerId) return;
     apiRequest<{ messages: MessageItem[] }>(`/api/messages/${selectedPartnerId}`)
       .then((res) => {
         setMessages(res.messages);
@@ -173,7 +194,7 @@ export function MessagesView({
         <aside className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-[#1E2B44] divide-y divide-slate-200 dark:divide-[#1E2B44]">
           {conversations.length === 0 ? (
             <div className="p-6 text-xs text-slate-500 dark:text-[#9AA8BD]">
-              No conversations yet. Click “New Conversation” above to message a match.
+              No conversations yet. Click “New Chat” above to message a collaborator.
             </div>
           ) : (
             conversations.map((c) => {
@@ -319,6 +340,7 @@ export function NotificationsView({
     setLoading(true);
     apiRequest<{ notifications: NotificationItem[] }>('/api/notifications')
       .then((res) => setItems(res.notifications))
+      .catch(() => {})
       .finally(() => setLoading(false));
   };
 
@@ -327,15 +349,24 @@ export function NotificationsView({
   }, []);
 
   const markAllRead = async () => {
-    await apiRequest('/api/notifications/mark-read', { method: 'POST', body: {} });
-    setItems((prev) => prev.map((n) => ({ ...n, is_read: true })));
-    onUnreadChange();
+    try {
+      await apiRequest('/api/notifications/mark-read', { method: 'POST', body: {} });
+      setItems((prev) => prev.map((n) => ({ ...n, is_read: true })));
+      onUnreadChange();
+    } catch {
+      // Ignore transient errors
+    }
   };
 
   const handleOpen = async (n: NotificationItem) => {
     if (!n.is_read) {
-      await apiRequest('/api/notifications/mark-read', { method: 'POST', body: { id: n.id } });
-      onUnreadChange();
+      try {
+        await apiRequest('/api/notifications/mark-read', { method: 'POST', body: { id: n.id } });
+        setItems((prev) => prev.map((item) => (item.id === n.id ? { ...item, is_read: true } : item)));
+        onUnreadChange();
+      } catch {
+        // Navigate even if mark-read fails
+      }
     }
     const validTabs: NavTab[] = [
       'overview',
@@ -346,6 +377,7 @@ export function NotificationsView({
       'messages',
       'collaborations',
       'notifications',
+      'readme',
       'settings',
     ];
     if (validTabs.includes(n.link_tab as NavTab)) {

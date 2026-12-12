@@ -45,7 +45,10 @@ NEXORA is a skill-sharing and project collaboration platform built for students,
 
 You can test every workflow right away from the Sign In screen using any of the pre-loaded demo profiles:
 
-- **Maya Chen** (`maya@demo.nexora.ai`) — Python & FastAPI developer looking for UI/UX Design
-- **Elena Rostova** (`elena@demo.nexora.ai`) — Product Designer looking for Video Editing
-- **Lucas Vance** (`lucas@demo.nexora.ai`) — Video & Motion Creator looking for Python automation
-- **Arjun Patel** (`arjun@demo.nexora.ai`) — React & SQL developer looking for SEO & Growth Marketing
+- **Maya Lin** (`maya@demo.nexora.ai`) — Python & Applied AI student looking for Video Editing (3-person swap)
+- **Devon Brooks** (`devon@demo.nexora.ai`) — Video & Motion creator looking for Graphic Design & Brand Identity (3-person swap)
+- **Sofia Alvarez** (`sofia@demo.nexora.ai`) — Brand & UI/UX designer looking for Python Tutoring (3-person swap)
+- **Arjun Patel** (`arjun@demo.nexora.ai`) — SQL & Backend architect looking for Growth Marketing & SEO (4-person swap)
+- **Claire Moreau** (`claire@demo.nexora.ai`) — Growth strategist looking for React Web Development (4-person swap)
+- **Kenji Sato** (`kenji@demo.nexora.ai`) — Full-Stack React & TypeScript developer looking for Product Photography (4-person swap)
+- **Elena Rostova** (`elena@demo.nexora.ai`) — Product Photographer & 3D Artist looking for SQL & Data Pipelines (4-person swap)

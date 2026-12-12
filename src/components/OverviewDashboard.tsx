@@ -85,6 +85,7 @@ export function OverviewDashboard({
           unreadMessages: res.stats.unread_messages,
         });
       })
+      .catch(() => {})
       .finally(() => {
         if (active) setLoading(false);
       });

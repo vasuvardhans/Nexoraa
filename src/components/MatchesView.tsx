@@ -177,11 +177,15 @@ export function MatchesView({ onViewProfile, onRequestCollab, onToast }: Matches
                           <span>{m.category}</span>
                           <span>·</span>
                           <span>{m.experience_level}</span>
-                          <span>·</span>
-                          <span className="inline-flex items-center gap-0.5">
-                            <MapPin className="w-3 h-3" />
-                            {m.location}
-                          </span>
+                          {m.location && (
+                            <>
+                              <span>·</span>
+                              <span className="inline-flex items-center gap-0.5">
+                                <MapPin className="w-3 h-3" />
+                                {m.location}
+                              </span>
+                            </>
+                          )}
                           {m.is_demo && (
                             <>
                               <span>·</span>

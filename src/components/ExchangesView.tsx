@@ -92,9 +92,13 @@ export function ExchangesView({
       onToast(
         res.already_exists ? 'info' : 'success',
         res.already_exists
-          ? 'This exchange loop is already proposed. Opening Collaborations to track confirmations.'
-          : 'Circular exchange proposed! Notifications sent to all participants for confirmation.'
+          ? 'This skill swap is already started. Opening Collaborations to track confirmations.'
+          : 'Skill swap started! Invites sent to everyone in the group for confirmation.'
       );
+      if (res.already_exists) {
+        onNavigate('collaborations');
+        return;
+      }
       loadExchanges();
     } catch (err) {
       onToast('error', err instanceof Error ? err.message : 'Could not propose exchange.');
@@ -221,17 +225,17 @@ export function ExchangesView({
             </h2>
             <p className="text-sm text-slate-600 dark:text-[#9AA8BD] mt-2 leading-relaxed">
               {onlyMine
-                ? 'To join a circular exchange loop, add both what you can offer and what you need in your Portfolio or Create Opportunity — or switch to "All Network Loops" to inspect the 3-person and 4-person demonstration loops.'
-                : 'Try increasing the search depth or publishing an opportunity with clear offered and required skills.'}
+                ? 'To join a group skill swap, add both what you can offer and what you need in My Portfolio or Project & Post — or switch to "All Group Swaps" to see the 3-person and 4-person sample loops.'
+                : 'Try increasing the group size limit or posting a project with clear offered and needed skills.'}
             </p>
             <div className="flex flex-wrap gap-3 mt-5">
               {onlyMine && (
                 <button
                   type="button"
                   onClick={() => setOnlyMine(false)}
-                  className="px-4 py-2 rounded-lg bg-[#796BFF] text-white text-xs font-medium"
+                  className="px-4 py-2 rounded-lg bg-[#5B4CEB] dark:bg-[#796BFF] text-white text-xs font-medium"
                 >
-                  Show All Network Loops
+                  Show All Group Swaps
                 </button>
               )}
               <button
@@ -239,7 +243,7 @@ export function ExchangesView({
                 onClick={() => onNavigate('create-opportunity')}
                 className="px-4 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs font-medium text-slate-800 dark:text-[#F4F6FC]"
               >
-                Create Opportunity
+                New Project Post
               </button>
             </div>
           </div>
@@ -333,7 +337,7 @@ export function ExchangesView({
                         <span>View Active Swap</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
-                    ) : (
+                    ) : selectedCycle.includes_current_user ? (
                       <button
                         type="button"
                         disabled={proposing}
@@ -343,6 +347,10 @@ export function ExchangesView({
                         <Users className="w-3.5 h-3.5" />
                         <span>{proposing ? 'Sending invites...' : 'Start This Skill Swap'}</span>
                       </button>
+                    ) : (
+                      <span className="text-xs text-slate-500 dark:text-[#9AA8BD]">
+                        Only members in this loop can start it
+                      </span>
                     )}
                   </div>
                 </div>
