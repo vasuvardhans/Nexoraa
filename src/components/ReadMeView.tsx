@@ -153,6 +153,43 @@ const DEMO_PROFILES: {
   },
 ];
 
+const TECH_STACK: {
+  layer: string;
+  tools: string;
+  role: string;
+}[] = [
+  {
+    layer: 'Frontend',
+    tools: 'React 19, TypeScript, Vite 8',
+    role: 'Runs the responsive workspace, navigation, forms, and interactive views.',
+  },
+  {
+    layer: 'Styling & Motion',
+    tools: 'Tailwind CSS v4, Lucide Icons, Motion',
+    role: 'Handles the light and dark color themes, spacing, icons, and smooth transitions.',
+  },
+  {
+    layer: 'Backend Server',
+    tools: 'Node.js, Express, TypeScript',
+    role: 'Serves all API routes for authentication, portfolios, matches, chat, and collaborations.',
+  },
+  {
+    layer: 'Database',
+    tools: 'SQLite (better-sqlite3)',
+    role: 'Stores accounts, sessions, skills, projects, posts, reviews, messages, and skill swaps locally.',
+  },
+  {
+    layer: 'AI Assistance',
+    tools: 'Google Gemini API (@google/genai)',
+    role: 'Breaks project descriptions into required skills, drafts post details, and writes short match summaries on the server.',
+  },
+  {
+    layer: 'Matching & Swaps',
+    tools: 'Custom TypeScript Engine',
+    role: 'Compares project needs against your portfolio, ranks best-rated members, and finds 3 to 6 person skill-swap loops.',
+  },
+];
+
 const FAQ_ITEMS: { q: string; a: string }[] = [
   {
     q: 'How does the Project Skill Finder know which skills I am missing?',
@@ -184,7 +221,7 @@ export function ReadMeView({
   onNavigate,
 }: ReadMeViewProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [activeSection, setActiveSection] = useState<'all' | 'steps' | 'features' | 'demos' | 'faq'>('all');
+  const [activeSection, setActiveSection] = useState<'all' | 'steps' | 'features' | 'stack' | 'demos' | 'faq'>('all');
 
   const content = (
     <div className="space-y-9">
@@ -247,6 +284,7 @@ export function ReadMeView({
                 { id: 'all', label: 'Full Guide' },
                 { id: 'steps', label: 'Quick Start' },
                 { id: 'features', label: 'Features' },
+                { id: 'stack', label: 'Tech Stack' },
                 { id: 'demos', label: 'Demo Accounts' },
                 { id: 'faq', label: 'Common Questions' },
               ] as const
@@ -368,6 +406,52 @@ export function ReadMeView({
                 </ul>
               </article>
             ))}
+          </div>
+        </section>
+      )}
+
+      {/* Tech Stack */}
+      {(activeSection === 'all' || activeSection === 'stack') && (
+        <section className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-7 sm:p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-slate-200 dark:border-[#1E2B44]">
+            <div>
+              <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-[#F4F6FC]">
+                Project Tech Stack
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-[#9AA8BD] mt-1">
+                The tools and libraries powering NEXORA from the browser interface to the database.
+              </p>
+            </div>
+            <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-[#9AA8BD]">
+              6 layers
+            </span>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-[#1E2B44] text-xs font-medium text-slate-500 dark:text-[#9AA8BD]">
+                  <th className="py-3 pr-4">Layer</th>
+                  <th className="py-3 px-4">Technologies</th>
+                  <th className="py-3 pl-4">What It Handles</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-[#1E2B44] text-xs sm:text-sm">
+                {TECH_STACK.map((row) => (
+                  <tr key={row.layer} className="align-top">
+                    <td className="py-4 pr-4 font-semibold text-slate-900 dark:text-[#F4F6FC] whitespace-nowrap">
+                      {row.layer}
+                    </td>
+                    <td className="py-4 px-4 font-medium text-[#5B4CEB] dark:text-[#A78BFA]">
+                      {row.tools}
+                    </td>
+                    <td className="py-4 pl-4 text-xs sm:text-sm text-slate-600 dark:text-[#9AA8BD] leading-relaxed">
+                      {row.role}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
       )}

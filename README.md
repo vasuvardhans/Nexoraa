@@ -14,6 +14,17 @@ NEXORA is a skill-sharing and project collaboration platform built for students,
 - **Collaborations, Messaging & Notifications**: Send collaboration invites, approve group swaps, chat directly with teammates, and stay updated with live unread counters.
 - **Light & Dark Theme + In-App Read Me**: Clean light theme by default with a built-in dark theme toggle and an in-app Read Me guide accessible from both the Sign In screen and the main sidebar.
 
+## Tech Stack
+
+| Layer | Technologies Used |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide React, Motion |
+| **Backend** | Node.js, Express, TypeScript (`tsx`) |
+| **Database** | SQLite via `better-sqlite3` (persistent local database for users, sessions, portfolios, posts, messages, reviews, and exchanges) |
+| **AI Integration** | Server-side Google Gemini API (`@google/genai` with `gemini-4-hydrogen` and `gemini-3.5-flash-lite` fallback), plus optional Groq API backup |
+| **Matching & Exchange Logic** | Custom TypeScript scoring for skill overlap, portfolio gap filtering, top-rated member ranking, and 3–6 person skill-swap loop discovery |
+| **Authentication & Security** | Scrypt password hashing with random salts, session tokens, input validation, and block/report safety controls |
+
 ## Getting Started
 
 1. Install dependencies:
