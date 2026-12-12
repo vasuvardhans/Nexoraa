@@ -7,6 +7,7 @@ export type NavTab =
   | 'messages'
   | 'collaborations'
   | 'notifications'
+  | 'readme'
   | 'settings';
 
 export interface UserSkill {

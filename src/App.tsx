@@ -8,6 +8,7 @@ import {
   MessageSquare,
   Handshake,
   Bell,
+  BookOpen,
   Settings,
   LogOut,
   Menu,
@@ -28,6 +29,7 @@ import { ExchangesView } from './components/ExchangesView';
 import { CollaborationsView } from './components/CollaborationsView';
 import { MessagesView, NotificationsView } from './components/MessagesAndNotifications';
 import { CollabRequestModal, SettingsView, UserProfileModal } from './components/SettingsAndModals';
+import { ReadMeView } from './components/ReadMeView';
 import type { NavTab, UserProfileBundle } from './types';
 
 const NAV_ITEMS: { id: NavTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
@@ -39,6 +41,7 @@ const NAV_ITEMS: { id: NavTab; label: string; icon: React.ComponentType<{ classN
   { id: 'messages', label: 'Messages', icon: MessageSquare },
   { id: 'collaborations', label: 'Collaborations', icon: Handshake },
   { id: 'notifications', label: 'Notifications', icon: Bell },
+  { id: 'readme', label: 'Read Me', icon: BookOpen },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
 
@@ -51,12 +54,14 @@ const TAB_TITLES: Record<NavTab, string> = {
   messages: 'Messages',
   collaborations: 'Collaborations',
   notifications: 'Notifications',
+  readme: 'Read Me',
   settings: 'Settings',
 };
 
 export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [user, setUser] = useState<UserProfileBundle | null>(null);
+  const [showPublicReadMe, setShowPublicReadMe] = useState(false);
   const [activeTab, setActiveTab] = useState<NavTab>('overview');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -154,13 +159,28 @@ export default function App() {
     setActiveTab('messages');
   };
 
-  // Page 1: Split-screen Authentication
+  // Page 1: Split-screen Authentication (or Public Read Me Guide)
   if (!user) {
+    if (showPublicReadMe) {
+      return (
+        <>
+          <ReadMeView
+            standalone
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onBackToAuth={() => setShowPublicReadMe(false)}
+          />
+          <ToastStack toasts={toasts} onDismiss={dismissToast} />
+        </>
+      );
+    }
+
     return (
       <>
         <AuthPage
           theme={theme}
           onToggleTheme={toggleTheme}
+          onOpenReadMe={() => setShowPublicReadMe(true)}
           onAuthenticated={handleAuthenticated}
           onToast={pushToast}
         />
@@ -460,6 +480,8 @@ export default function App() {
           {activeTab === 'notifications' && (
             <NotificationsView onNavigate={setActiveTab} onUnreadChange={refreshUnreadCounts} />
           )}
+
+          {activeTab === 'readme' && <ReadMeView onNavigate={setActiveTab} />}
 
           {activeTab === 'settings' && (
             <SettingsView

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Eye, EyeOff, Sun, Moon, Users, RefreshCw } from 'lucide-react';
+import { ArrowRight, BookOpen, Eye, EyeOff, Sun, Moon, Users, RefreshCw } from 'lucide-react';
 import { apiRequest } from '../api';
 import { NexoraLogo, UserAvatar } from './NexoraBrand';
 import type { DemoAccountPreview, UserProfileBundle } from '../types';
@@ -18,11 +18,12 @@ const USER_CATEGORIES = [
 interface AuthPageProps {
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
+  onOpenReadMe?: () => void;
   onAuthenticated: (token: string, user: UserProfileBundle) => void;
   onToast: (type: 'success' | 'error' | 'info', text: string) => void;
 }
 
-export function AuthPage({ theme, onToggleTheme, onAuthenticated, onToast }: AuthPageProps) {
+export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, onToast }: AuthPageProps) {
   const [mode, setMode] = useState<'signin' | 'signup' | 'forgot'>('signin');
   const [demoAccounts, setDemoAccounts] = useState<DemoAccountPreview[]>([]);
   const [showDemoDrawer, setShowDemoDrawer] = useState(false);
@@ -131,15 +132,27 @@ export function AuthPage({ theme, onToggleTheme, onAuthenticated, onToast }: Aut
       <section className="lg:w-[52%] xl:w-[55%] relative flex flex-col justify-between p-8 sm:p-12 lg:p-16 bg-white dark:bg-[#0E1528] border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-[#1E2B44]">
         <div className="flex items-center justify-between gap-4">
           <NexoraLogo />
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-[#24324D] text-slate-600 dark:text-[#9AA8BD] hover:text-slate-900 dark:hover:text-[#F4F6FC] hover:bg-slate-50 dark:hover:bg-[#182338] transition-colors whitespace-nowrap shrink-0"
-            aria-label="Toggle color theme"
-          >
-            {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-            <span>{theme === 'dark' ? 'Light theme' : 'Dark theme'}</span>
-          </button>
+          <div className="flex items-center gap-2.5 shrink-0">
+            {onOpenReadMe && (
+              <button
+                type="button"
+                onClick={onOpenReadMe}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-[#24324D] text-slate-700 dark:text-[#F4F6FC] hover:border-[#5B4CEB] hover:text-[#5B4CEB] dark:hover:text-[#35C9B5] transition-colors whitespace-nowrap shrink-0"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Read Me</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-[#24324D] text-slate-600 dark:text-[#9AA8BD] hover:text-slate-900 dark:hover:text-[#F4F6FC] hover:bg-slate-50 dark:hover:bg-[#182338] transition-colors whitespace-nowrap shrink-0"
+              aria-label="Toggle color theme"
+            >
+              {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              <span>{theme === 'dark' ? 'Light theme' : 'Dark theme'}</span>
+            </button>
+          </div>
         </div>
 
         <div className="my-10 lg:my-8 max-w-xl">
