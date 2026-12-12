@@ -1,0 +1,8 @@
+{
+  "name": "NEXORA",
+  "description": "AI-Powered Universal Opportunity Discovery Network. Beyond Networking. Into Opportunity.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
