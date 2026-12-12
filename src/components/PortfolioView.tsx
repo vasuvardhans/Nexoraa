@@ -162,6 +162,11 @@ export function PortfolioView({ user, onUserUpdated, onToast }: PortfolioViewPro
     e.preventDefault();
     const cleaned = needInput.trim();
     if (!cleaned) return;
+    if (user.profile.looking_for.some((n) => n.toLowerCase() === cleaned.toLowerCase())) {
+      onToast('info', `"${cleaned}" is already in your current needs.`);
+      setNeedInput('');
+      return;
+    }
     setBusy(true);
     try {
       const updatedNeeds = [...user.profile.looking_for, cleaned];
@@ -665,12 +670,14 @@ export function PortfolioView({ user, onUserUpdated, onToast }: PortfolioViewPro
               </p>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-[#9AA8BD] mt-2">
                 {user.profile.location && (
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5" />
-                    {user.profile.location}
-                  </span>
+                  <>
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5" />
+                      {user.profile.location}
+                    </span>
+                    <span>·</span>
+                  </>
                 )}
-                <span>·</span>
                 <span>{user.profile.experience_level}</span>
                 <span>·</span>
                 <span>{user.profile.preferred_collaboration_type}</span>
@@ -699,16 +706,36 @@ export function PortfolioView({ user, onUserUpdated, onToast }: PortfolioViewPro
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-6 border-b border-slate-200 dark:border-[#1E2B44]">
             <div>
               <h3 className="text-xs font-semibold text-slate-500 dark:text-[#9AA8BD] mb-3">Skills & Services Offered</h3>
-              <ul className="space-y-2 text-sm text-slate-800 dark:text-[#F4F6FC]">
-                {user.skills.map((s) => (
-                  <li key={s.id} className="flex items-center justify-between">
-                    <span>{s.skill_name}</span>
-                    <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-[#9AA8BD]">
-                      {s.proficiency} · {s.years_experience}y
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              {user.skills.length === 0 && user.services.length === 0 ? (
+                <p className="text-xs text-slate-500 dark:text-[#9AA8BD]">No skills or services listed yet.</p>
+              ) : (
+                <div className="space-y-4">
+                  {user.skills.length > 0 && (
+                    <ul className="space-y-2 text-sm text-slate-800 dark:text-[#F4F6FC]">
+                      {user.skills.map((s) => (
+                        <li key={s.id} className="flex items-center justify-between gap-2">
+                          <span>{s.skill_name}</span>
+                          <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-[#9AA8BD]">
+                            {s.proficiency} · {s.years_experience}y
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {user.services.length > 0 && (
+                    <div className="pt-3 border-t border-slate-200 dark:border-[#1E2B44] space-y-2">
+                      {user.services.map((srv) => (
+                        <div key={srv.id} className="text-xs">
+                          <p className="font-medium text-slate-900 dark:text-[#F4F6FC]">{srv.title}</p>
+                          {srv.description && (
+                            <p className="text-slate-500 dark:text-[#9AA8BD] mt-0.5">{srv.description}</p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
             <div>
               <h3 className="text-xs font-semibold text-slate-500 dark:text-[#9AA8BD] mb-3">Currently Seeking</h3>
@@ -724,28 +751,32 @@ export function PortfolioView({ user, onUserUpdated, onToast }: PortfolioViewPro
 
           <div className="pt-6">
             <h3 className="text-xs font-semibold text-slate-500 dark:text-[#9AA8BD] mb-3">Featured Work</h3>
-            <div className="divide-y divide-slate-200 dark:divide-[#1E2B44]">
-              {user.projects.map((p) => (
-                <div key={p.id} className="py-3.5">
-                  <div className="flex items-center justify-between gap-3">
-                    <h4 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F4F6FC]">{p.title}</h4>
-                    <div className="flex items-center gap-3 text-xs">
-                      {p.project_url && (
-                        <a href={p.project_url} target="_blank" rel="noreferrer" className="text-[#5B4CEB] dark:text-[#A78BFA] hover:underline">
-                          Live URL
-                        </a>
-                      )}
-                      {p.github_url && (
-                        <a href={p.github_url} target="_blank" rel="noreferrer" className="text-[#0F766E] dark:text-[#35C9B5] hover:underline">
-                          GitHub
-                        </a>
-                      )}
+            {user.projects.length === 0 ? (
+              <p className="text-xs text-slate-500 dark:text-[#9AA8BD]">No featured projects added yet.</p>
+            ) : (
+              <div className="divide-y divide-slate-200 dark:divide-[#1E2B44]">
+                {user.projects.map((p) => (
+                  <div key={p.id} className="py-3.5">
+                    <div className="flex items-center justify-between gap-3">
+                      <h4 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F4F6FC]">{p.title}</h4>
+                      <div className="flex items-center gap-3 text-xs">
+                        {p.project_url && (
+                          <a href={p.project_url} target="_blank" rel="noreferrer" className="text-[#5B4CEB] dark:text-[#A78BFA] hover:underline">
+                            Live URL
+                          </a>
+                        )}
+                        {p.github_url && (
+                          <a href={p.github_url} target="_blank" rel="noreferrer" className="text-[#0F766E] dark:text-[#35C9B5] hover:underline">
+                            GitHub
+                          </a>
+                        )}
+                      </div>
                     </div>
+                    <p className="text-xs text-slate-600 dark:text-[#9AA8BD] mt-1">{p.description}</p>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-[#9AA8BD] mt-1">{p.description}</p>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

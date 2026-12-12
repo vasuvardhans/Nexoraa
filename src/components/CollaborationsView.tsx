@@ -70,6 +70,7 @@ export function CollaborationsView({
   } | null>(null);
   const [rating, setRating] = useState(5);
   const [reviewComment, setReviewComment] = useState('');
+  const [submittingReview, setSubmittingReview] = useState(false);
 
   const loadAll = () => {
     setLoading(true);
@@ -151,7 +152,8 @@ export function CollaborationsView({
 
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!reviewTarget) return;
+    if (!reviewTarget || submittingReview) return;
+    setSubmittingReview(true);
     try {
       await apiRequest('/api/reviews', {
         method: 'POST',
@@ -159,7 +161,7 @@ export function CollaborationsView({
           reviewee_id: reviewTarget.userId,
           collaboration_id: reviewTarget.collaborationId,
           rating,
-          comment: reviewComment,
+          comment: reviewComment.trim(),
         },
       });
       onToast('success', `Review submitted for ${reviewTarget.name}.`);
@@ -168,6 +170,8 @@ export function CollaborationsView({
       setRating(5);
     } catch (err) {
       onToast('error', err instanceof Error ? err.message : 'Could not submit review.');
+    } finally {
+      setSubmittingReview(false);
     }
   };
 
@@ -230,10 +234,10 @@ export function CollaborationsView({
         exchanges.length === 0 ? (
           <div className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-12 text-center">
             <p className="font-display text-base font-semibold text-slate-900 dark:text-[#F4F6FC]">
-              No circular exchange proposals yet
+              No group skill swaps started yet
             </p>
             <p className="text-sm text-slate-500 dark:text-[#9AA8BD] mt-1 max-w-md mx-auto">
-              Visit Exchange Networks to discover 3-person or 4-person circular loops and click “Propose Exchange Network”.
+              Visit Skill Exchanges to explore 3-person or 4-person loops and click “Start This Skill Swap”.
             </p>
           </div>
         ) : (
@@ -364,10 +368,10 @@ export function CollaborationsView({
         requests.length === 0 ? (
           <div className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-12 text-center">
             <p className="font-display text-base font-semibold text-slate-900 dark:text-[#F4F6FC]">
-              No direct collaboration requests yet
+              No direct invites yet
             </p>
             <p className="text-sm text-slate-500 dark:text-[#9AA8BD] mt-1">
-              Explore AI Matches or All Opportunities to send your first collaboration request.
+              Explore Matches or Open Posts to send your first collaboration invite.
             </p>
           </div>
         ) : (
@@ -449,19 +453,23 @@ export function CollaborationsView({
                         value={changesNote}
                         onChange={(e) => setChangesNote(e.target.value)}
                         placeholder="Describe your counter-proposal or timeline adjustments..."
-                        className="flex-1 px-3 py-2 text-xs rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D]"
+                        className="flex-1 px-3 py-2 text-xs rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
                       />
                       <button
                         type="button"
-                        onClick={() => handleRequestAction(r.id, 'propose_changes', changesNote)}
-                        className="px-3.5 py-2 rounded-lg bg-[#796BFF] text-white text-xs font-medium whitespace-nowrap"
+                        disabled={!changesNote.trim()}
+                        onClick={() => handleRequestAction(r.id, 'propose_changes', changesNote.trim())}
+                        className="px-3.5 py-2 rounded-lg bg-[#5B4CEB] dark:bg-[#796BFF] text-white text-xs font-medium disabled:opacity-50 whitespace-nowrap"
                       >
                         Send Proposal
                       </button>
                       <button
                         type="button"
-                        onClick={() => setEditingChangesId(null)}
-                        className="px-3 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs"
+                        onClick={() => {
+                          setEditingChangesId(null);
+                          setChangesNote('');
+                        }}
+                        className="px-3 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs text-slate-700 dark:text-[#F4F6FC]"
                       >
                         Cancel
                       </button>
@@ -617,7 +625,12 @@ export function CollaborationsView({
 
       {/* Review Submission Modal */}
       {reviewTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !submittingReview) setReviewTarget(null);
+          }}
+        >
           <form
             onSubmit={handleSubmitReview}
             className="w-full max-w-md rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-6 space-y-4"
@@ -663,16 +676,18 @@ export function CollaborationsView({
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
+                disabled={submittingReview}
                 onClick={() => setReviewTarget(null)}
-                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs font-medium"
+                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs font-medium text-slate-700 dark:text-[#F4F6FC]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-[#796BFF] text-white text-xs font-medium"
+                disabled={submittingReview || !reviewComment.trim()}
+                className="px-4 py-2 rounded-lg bg-[#5B4CEB] dark:bg-[#796BFF] text-white text-xs font-medium disabled:opacity-50"
               >
-                Submit Review
+                {submittingReview ? 'Submitting...' : 'Submit Review'}
               </button>
             </div>
           </form>

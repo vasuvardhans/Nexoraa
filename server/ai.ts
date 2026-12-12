@@ -62,7 +62,7 @@ async function callGroqJson<T>(systemPrompt: string, userPrompt: string): Promis
       if (!content) {
         throw new Error('Groq API returned an empty response.');
       }
-      return JSON.parse(content) as T;
+      return safeParseAiJson<T>(content);
     }
 
     const errText = await response.text();
@@ -79,9 +79,30 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function safeParseAiJson<T>(raw: string): T {
+  const trimmed = raw.trim();
+  const unfenced = trimmed
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  return JSON.parse(unfenced) as T;
+}
+
 function isTransientGeminiError(err: unknown): boolean {
   const msg = err instanceof Error ? err.message : String(err);
-  return msg.includes('503') || msg.includes('UNAVAILABLE') || msg.includes('high demand') || msg.includes('overloaded');
+  return (
+    msg.includes('503') ||
+    msg.includes('UNAVAILABLE') ||
+    msg.includes('high demand') ||
+    msg.includes('overloaded') ||
+    msg.includes('429') ||
+    msg.includes('RESOURCE_EXHAUSTED') ||
+    msg.includes('500') ||
+    msg.includes('INTERNAL') ||
+    msg.includes('fetch failed') ||
+    msg.includes('ECONNRESET') ||
+    msg.includes('ETIMEDOUT')
+  );
 }
 
 function formatReadableAiError(err: unknown, fallbackMessage: string): string {
@@ -202,7 +223,7 @@ Rules:
       },
     });
 
-    const parsed = JSON.parse(text) as ExtractedIntent;
+    const parsed = safeParseAiJson<ExtractedIntent>(text);
     return {
       title: parsed.title || 'New Collaboration Post',
       skills_offered: Array.isArray(parsed.skills_offered) ? parsed.skills_offered : [],
@@ -347,7 +368,7 @@ Rules:
       },
     });
 
-    const parsed = JSON.parse(text) as Omit<ExtractedProjectSkills, 'provider'>;
+    const parsed = safeParseAiJson<Omit<ExtractedProjectSkills, 'provider'>>(text);
     return {
       project_title: parsed.project_title || 'Project Skill Plan',
       project_summary: parsed.project_summary || cleaned.slice(0, 140),

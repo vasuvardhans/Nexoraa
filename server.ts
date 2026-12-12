@@ -16,6 +16,9 @@ import {
   verifyPassword,
   createSession,
   revokeSession,
+  setSessionCookie,
+  clearSessionCookie,
+  extractBearerToken,
   requireAuth,
   validateEmail,
   validatePasswordStrength,
@@ -41,6 +44,7 @@ initializeDatabase();
 seedDemoDataIfNeeded();
 
 const app = express();
+app.set('trust proxy', 1);
 app.use(express.json({ limit: '2mb' }));
 
 // Health check
@@ -148,11 +152,12 @@ app.post('/api/auth/signup', (req, res) => {
     userId,
     'welcome',
     'Welcome to NEXORA',
-    'Complete your profile and portfolio to unlock personalized AI matches and circular skill exchanges.',
+    'Complete your profile and portfolio to unlock better matches and group skill swaps.',
     'portfolio'
   );
 
   const token = createSession(userId, true);
+  setSessionCookie(req, res, token, true);
   const userBundle = getUserProfileBundle(userId, true);
   res.status(201).json({ token, user: userBundle });
 });
@@ -177,6 +182,7 @@ app.post('/api/auth/login', (req, res) => {
   }
 
   const token = createSession(userRow.id, Boolean(rememberMe));
+  setSessionCookie(req, res, token, Boolean(rememberMe));
   const userBundle = getUserProfileBundle(userRow.id, true);
   res.json({ token, user: userBundle });
 });
@@ -195,6 +201,7 @@ app.post('/api/auth/demo-login', (req, res) => {
   }
 
   const token = createSession(demoUser.id, false);
+  setSessionCookie(req, res, token, false);
   const userBundle = getUserProfileBundle(demoUser.id, true);
   res.json({ token, user: userBundle });
 });
@@ -212,10 +219,12 @@ app.post('/api/auth/forgot-password', (req, res) => {
   });
 });
 
-app.post('/api/auth/logout', requireAuth, (req: AuthedRequest, res) => {
-  if (req.sessionToken) {
-    revokeSession(req.sessionToken);
+app.post('/api/auth/logout', (req, res) => {
+  const token = extractBearerToken(req);
+  if (token) {
+    revokeSession(token);
   }
+  clearSessionCookie(req, res);
   res.json({ ok: true });
 });
 
@@ -339,6 +348,13 @@ app.post('/api/portfolio/skills', requireAuth, (req: AuthedRequest, res) => {
     res.status(400).json({ error: 'Skill name is required.' });
     return;
   }
+  const existingSkill = db
+    .prepare('SELECT id FROM user_skills WHERE user_id = ? AND LOWER(skill_name) = LOWER(?)')
+    .get(userId, skillName) as { id: number } | undefined;
+  if (existingSkill) {
+    res.status(409).json({ error: `You already have "${skillName}" in your portfolio.` });
+    return;
+  }
   const skillId = ensureSkill(skillName);
   db.prepare(
     `INSERT INTO user_skills (user_id, skill_id, skill_name, proficiency, years_experience) VALUES (?, ?, ?, ?, ?)`
@@ -351,6 +367,10 @@ app.post('/api/portfolio/skills', requireAuth, (req: AuthedRequest, res) => {
 app.delete('/api/portfolio/skills/:id', requireAuth, (req: AuthedRequest, res) => {
   const userId = req.user!.id;
   const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({ error: 'Invalid skill ID.' });
+    return;
+  }
   db.prepare('DELETE FROM user_skills WHERE id = ? AND user_id = ?').run(id, userId);
   evaluateUserVerification(userId);
   res.json({ user: getUserProfileBundle(userId, true) });
@@ -393,6 +413,10 @@ app.post('/api/portfolio/projects', requireAuth, (req: AuthedRequest, res) => {
 app.delete('/api/portfolio/projects/:id', requireAuth, (req: AuthedRequest, res) => {
   const userId = req.user!.id;
   const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({ error: 'Invalid project ID.' });
+    return;
+  }
   db.prepare('DELETE FROM portfolio_projects WHERE id = ? AND user_id = ?').run(id, userId);
   evaluateUserVerification(userId);
   res.json({ user: getUserProfileBundle(userId, true) });
@@ -421,6 +445,10 @@ app.post('/api/portfolio/services', requireAuth, (req: AuthedRequest, res) => {
 app.delete('/api/portfolio/services/:id', requireAuth, (req: AuthedRequest, res) => {
   const userId = req.user!.id;
   const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({ error: 'Invalid service ID.' });
+    return;
+  }
   db.prepare('DELETE FROM services WHERE id = ? AND user_id = ?').run(id, userId);
   evaluateUserVerification(userId);
   res.json({ user: getUserProfileBundle(userId, true) });
@@ -509,6 +537,10 @@ app.get('/api/dashboard', requireAuth, (req: AuthedRequest, res) => {
 app.post('/api/ai/extract-intent', requireAuth, async (req: AuthedRequest, res) => {
   try {
     const prompt = String(req.body?.prompt ?? '').trim();
+    if (prompt.length < 10) {
+      res.status(400).json({ error: 'Please describe your goal in at least 10 characters so we can draft the skills and details.' });
+      return;
+    }
     const extracted = await extractOpportunityIntent(prompt);
     res.json({ extracted });
   } catch (err) {
@@ -580,7 +612,7 @@ app.get('/api/opportunities', requireAuth, (req: AuthedRequest, res) => {
        JOIN users u ON u.id = o.user_id
        LEFT JOIN profiles p ON p.user_id = o.user_id
        WHERE o.status = 'active' ${mineOnly ? 'AND o.user_id = ?' : ''}
-       ORDER BY o.created_at DESC`
+       ORDER BY o.created_at DESC, o.id DESC`
     )
     .all(...(mineOnly ? [userId] : [])) as Record<string, unknown>[];
 
@@ -710,8 +742,8 @@ app.post('/api/opportunities', requireAuth, (req: AuthedRequest, res) => {
     createNotification(
       userId,
       'exchange_discovered',
-      `${cycles[0].cycle_length}-Person Circular Exchange Ready`,
-      `Your new opportunity unlocked a balanced ${cycles[0].cycle_length}-way skill exchange loop.`,
+      `${cycles[0].cycle_length}-Person Skill Swap Ready`,
+      `Your new post unlocked a ${cycles[0].cycle_length}-person group skill swap.`,
       'exchanges',
       oppId
     );
@@ -726,6 +758,10 @@ app.post('/api/opportunities', requireAuth, (req: AuthedRequest, res) => {
 
 app.delete('/api/opportunities/:id', requireAuth, (req: AuthedRequest, res) => {
   const oppId = Number(req.params.id);
+  if (!Number.isInteger(oppId) || oppId <= 0) {
+    res.status(400).json({ error: 'Invalid opportunity ID.' });
+    return;
+  }
   const result = db.prepare('DELETE FROM opportunities WHERE id = ? AND user_id = ?').run(oppId, req.user!.id);
   if (result.changes === 0) {
     res.status(404).json({ error: 'Opportunity not found or not owned by you.' });
@@ -843,17 +879,26 @@ app.post('/api/exchanges/propose', requireAuth, (req: AuthedRequest, res) => {
   const { cycles } = discoverCircularExchanges(userId, { minLength: 3, maxLength: 6 });
   const targetCycle = cycles.find((c) => c.cycle_signature === cycleSignature);
   if (!targetCycle || !targetCycle.is_mutually_beneficial) {
-    res.status(404).json({ error: 'Verified circular exchange not found in the current network.' });
+    res.status(404).json({ error: 'This skill swap loop is no longer available.' });
+    return;
+  }
+  if (!targetCycle.includes_current_user) {
+    res.status(403).json({ error: 'Only members who are part of this skill swap can start it.' });
     return;
   }
 
   const existing = db
-    .prepare('SELECT id FROM exchange_networks WHERE cycle_signature = ?')
-    .get(cycleSignature) as { id: number } | undefined;
+    .prepare('SELECT id, status FROM exchange_networks WHERE cycle_signature = ?')
+    .get(cycleSignature) as { id: number; status: string } | undefined;
 
-  if (existing) {
+  if (existing && existing.status !== 'cancelled') {
     res.json({ exchange_id: existing.id, already_exists: true, stored_exchanges: loadStoredExchangesForUser(userId) });
     return;
+  }
+
+  // If a prior attempt for this exact loop was cancelled, clear it so it can be cleanly started again
+  if (existing && existing.status === 'cancelled') {
+    db.prepare('DELETE FROM exchange_networks WHERE id = ?').run(existing.id);
   }
 
   const title = `${targetCycle.cycle_length}-Person Exchange: ${targetCycle.participants.map((p) => p.full_name.split(' ')[0]).join(' → ')}`;
@@ -917,6 +962,10 @@ app.post('/api/exchanges/propose', requireAuth, (req: AuthedRequest, res) => {
 app.post('/api/exchanges/:id/confirm', requireAuth, (req: AuthedRequest, res) => {
   const userId = req.user!.id;
   const exchangeId = Number(req.params.id);
+  if (!Number.isInteger(exchangeId) || exchangeId <= 0) {
+    res.status(400).json({ error: 'Invalid exchange ID.' });
+    return;
+  }
   const simulateDemoPartners = Boolean(req.body?.confirm_demo_partners);
 
   const exchange = db.prepare('SELECT * FROM exchange_networks WHERE id = ?').get(exchangeId) as
@@ -924,6 +973,10 @@ app.post('/api/exchanges/:id/confirm', requireAuth, (req: AuthedRequest, res) =>
     | undefined;
   if (!exchange) {
     res.status(404).json({ error: 'Exchange network not found.' });
+    return;
+  }
+  if (exchange.status === 'completed' || exchange.status === 'cancelled') {
+    res.status(400).json({ error: `This skill swap is already ${exchange.status}.` });
     return;
   }
 
@@ -991,6 +1044,10 @@ app.post('/api/exchanges/:id/confirm', requireAuth, (req: AuthedRequest, res) =>
 app.post('/api/exchanges/:id/status', requireAuth, (req: AuthedRequest, res) => {
   const userId = req.user!.id;
   const exchangeId = Number(req.params.id);
+  if (!Number.isInteger(exchangeId) || exchangeId <= 0) {
+    res.status(400).json({ error: 'Invalid exchange ID.' });
+    return;
+  }
   const nextStatus = String(req.body?.status ?? '').trim();
   const allowed = new Set(['completed', 'cancelled']);
   if (!allowed.has(nextStatus)) {
@@ -1001,12 +1058,20 @@ app.post('/api/exchanges/:id/status', requireAuth, (req: AuthedRequest, res) => 
   const participants = db
     .prepare('SELECT user_id FROM exchange_participants WHERE exchange_id = ?')
     .all(exchangeId) as { user_id: number }[];
-  const exchange = db.prepare('SELECT title, created_by FROM exchange_networks WHERE id = ?').get(exchangeId) as
-    | { title: string; created_by: number }
+  const exchange = db.prepare('SELECT title, status, created_by FROM exchange_networks WHERE id = ?').get(exchangeId) as
+    | { title: string; status: string; created_by: number }
     | undefined;
 
   if (!exchange || (!participants.some((p) => p.user_id === userId) && exchange.created_by !== userId)) {
     res.status(403).json({ error: 'Not authorized to update this exchange.' });
+    return;
+  }
+  if (exchange.status === 'completed' || exchange.status === 'cancelled') {
+    res.status(400).json({ error: `This skill swap is already ${exchange.status}.` });
+    return;
+  }
+  if (nextStatus === 'completed' && exchange.status !== 'active') {
+    res.status(400).json({ error: 'All participants must confirm the swap before marking it completed.' });
     return;
   }
 
@@ -1048,7 +1113,7 @@ app.get('/api/collaborations', requireAuth, (req: AuthedRequest, res) => {
        JOIN users ur ON ur.id = cr.receiver_id
        LEFT JOIN profiles pr ON pr.user_id = cr.receiver_id
        WHERE cr.sender_id = ? OR cr.receiver_id = ?
-       ORDER BY cr.updated_at DESC`
+       ORDER BY cr.updated_at DESC, cr.id DESC`
     )
     .all(userId, userId) as Record<string, unknown>[];
 
@@ -1107,13 +1172,21 @@ app.post('/api/collaborations', requireAuth, (req: AuthedRequest, res) => {
     return;
   }
 
+  let validOpportunityId: number | null = null;
+  if (opportunityId !== null && Number.isInteger(opportunityId) && opportunityId > 0) {
+    const oppExists = db.prepare('SELECT id FROM opportunities WHERE id = ?').get(opportunityId) as
+      | { id: number }
+      | undefined;
+    if (oppExists) validOpportunityId = oppExists.id;
+  }
+
   const ins = db
     .prepare(
       `INSERT INTO collaboration_requests
         (sender_id, receiver_id, opportunity_id, title, message, proposed_offer, proposed_need, status)
        VALUES (?, ?, ?, ?, ?, ?, ?, 'pending')`
     )
-    .run(senderId, receiverId, opportunityId, title, message, proposedOffer, proposedNeed);
+    .run(senderId, receiverId, validOpportunityId, title, message, proposedOffer, proposedNeed);
 
   const reqId = Number(ins.lastInsertRowid);
 
@@ -1139,6 +1212,10 @@ app.post('/api/collaborations', requireAuth, (req: AuthedRequest, res) => {
 app.patch('/api/collaborations/:id', requireAuth, (req: AuthedRequest, res) => {
   const userId = req.user!.id;
   const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({ error: 'Invalid collaboration request ID.' });
+    return;
+  }
   const action = String(req.body?.action ?? '').trim();
   const proposedChanges = String(req.body?.proposed_changes ?? '').trim();
 
@@ -1162,6 +1239,10 @@ app.patch('/api/collaborations/:id', requireAuth, (req: AuthedRequest, res) => {
   let notifBody = `${req.user!.full_name} updated "${existing.title}".`;
 
   if (action === 'accept') {
+    if (existing.status !== 'pending' && existing.status !== 'changes_proposed') {
+      res.status(400).json({ error: 'Only open requests can be accepted.' });
+      return;
+    }
     if (existing.receiver_id !== userId && existing.status !== 'changes_proposed') {
       res.status(403).json({ error: 'Only the recipient can accept a pending request.' });
       return;
@@ -1171,6 +1252,10 @@ app.patch('/api/collaborations/:id', requireAuth, (req: AuthedRequest, res) => {
     notifTitle = 'Collaboration Request Accepted';
     notifBody = `${req.user!.full_name} accepted "${existing.title}".`;
   } else if (action === 'reject') {
+    if (existing.status !== 'pending' && existing.status !== 'changes_proposed') {
+      res.status(400).json({ error: 'Only open requests can be declined.' });
+      return;
+    }
     if (existing.receiver_id !== userId) {
       res.status(403).json({ error: 'Only the recipient can decline a request.' });
       return;
@@ -1179,6 +1264,10 @@ app.patch('/api/collaborations/:id', requireAuth, (req: AuthedRequest, res) => {
     notifTitle = 'Collaboration Request Declined';
     notifBody = `${req.user!.full_name} declined "${existing.title}".`;
   } else if (action === 'withdraw') {
+    if (existing.status !== 'pending' && existing.status !== 'changes_proposed') {
+      res.status(400).json({ error: 'Only open requests can be withdrawn.' });
+      return;
+    }
     if (existing.sender_id !== userId) {
       res.status(403).json({ error: 'Only the sender can withdraw a request.' });
       return;
@@ -1187,6 +1276,10 @@ app.patch('/api/collaborations/:id', requireAuth, (req: AuthedRequest, res) => {
     notifTitle = 'Collaboration Request Withdrawn';
     notifBody = `${req.user!.full_name} withdrew "${existing.title}".`;
   } else if (action === 'propose_changes') {
+    if (existing.status !== 'pending' && existing.status !== 'changes_proposed') {
+      res.status(400).json({ error: 'Changes can only be proposed on open requests.' });
+      return;
+    }
     if (!proposedChanges) {
       res.status(400).json({ error: 'Please describe your proposed changes.' });
       return;
@@ -1195,6 +1288,10 @@ app.patch('/api/collaborations/:id', requireAuth, (req: AuthedRequest, res) => {
     notifTitle = 'Changes Proposed to Collaboration';
     notifBody = `${req.user!.full_name} proposed adjustments on "${existing.title}": ${proposedChanges.slice(0, 100)}`;
   } else if (action === 'complete') {
+    if (existing.status !== 'accepted') {
+      res.status(400).json({ error: 'Only accepted collaborations can be marked completed.' });
+      return;
+    }
     nextStatus = 'completed';
     notifType = 'collaboration_completed';
     notifTitle = 'Collaboration Marked Completed';
@@ -1219,18 +1316,40 @@ app.post('/api/reviews', requireAuth, (req: AuthedRequest, res) => {
   const comment = String(req.body?.comment ?? '').trim();
   const collaborationId = req.body?.collaboration_id ? Number(req.body.collaboration_id) : null;
 
-  if (!Number.isInteger(revieweeId) || revieweeId === reviewerId) {
-    res.status(400).json({ error: 'Cannot review yourself.' });
+  if (!Number.isInteger(revieweeId) || revieweeId <= 0 || revieweeId === reviewerId) {
+    res.status(400).json({ error: 'Please select a valid collaborator to review.' });
     return;
   }
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
     res.status(400).json({ error: 'Rating must be an integer between 1 and 5.' });
     return;
   }
+  const reviewee = db.prepare('SELECT id FROM users WHERE id = ?').get(revieweeId) as { id: number } | undefined;
+  if (!reviewee) {
+    res.status(404).json({ error: 'User not found.' });
+    return;
+  }
+
+  let validCollabId: number | null = null;
+  if (collaborationId !== null && Number.isInteger(collaborationId) && collaborationId > 0) {
+    const collab = db
+      .prepare('SELECT id FROM collaboration_requests WHERE id = ? AND (sender_id = ? OR receiver_id = ?)')
+      .get(collaborationId, reviewerId, reviewerId) as { id: number } | undefined;
+    if (collab) {
+      validCollabId = collab.id;
+      const dup = db
+        .prepare('SELECT id FROM reviews WHERE reviewer_id = ? AND reviewee_id = ? AND collaboration_id = ?')
+        .get(reviewerId, revieweeId, validCollabId) as { id: number } | undefined;
+      if (dup) {
+        res.status(409).json({ error: 'You have already submitted a review for this collaboration.' });
+        return;
+      }
+    }
+  }
 
   db.prepare(
     `INSERT INTO reviews (reviewer_id, reviewee_id, collaboration_id, rating, comment) VALUES (?, ?, ?, ?, ?)`
-  ).run(reviewerId, revieweeId, collaborationId, rating, comment);
+  ).run(reviewerId, revieweeId, validCollabId, rating, comment);
 
   createNotification(
     revieweeId,
@@ -1256,7 +1375,7 @@ app.get('/api/messages/conversations', requireAuth, (req: AuthedRequest, res) =>
       `SELECT id, sender_id, receiver_id, content, is_read, created_at
        FROM messages
        WHERE sender_id = ? OR receiver_id = ?
-       ORDER BY created_at DESC`
+       ORDER BY created_at DESC, id DESC`
     )
     .all(userId, userId) as {
     id: number;
@@ -1319,6 +1438,12 @@ app.get('/api/messages/:partnerId', requireAuth, (req: AuthedRequest, res) => {
     return;
   }
 
+  const partnerExists = db.prepare('SELECT id FROM users WHERE id = ?').get(partnerId) as { id: number } | undefined;
+  if (!partnerExists) {
+    res.status(404).json({ error: 'Conversation partner not found.' });
+    return;
+  }
+
   const blocked = getBlockedUserIds(userId);
   if (blocked.has(partnerId)) {
     res.status(403).json({ error: 'Conversation is unavailable because this user is blocked.' });
@@ -1335,7 +1460,7 @@ app.get('/api/messages/:partnerId', requireAuth, (req: AuthedRequest, res) => {
       `SELECT id, sender_id, receiver_id, collaboration_id, content, is_read, created_at
        FROM messages
        WHERE (sender_id = ? AND receiver_id = ?) OR (sender_id = ? AND receiver_id = ?)
-       ORDER BY created_at ASC`
+       ORDER BY created_at ASC, id ASC`
     )
     .all(userId, partnerId, partnerId, userId) as Record<string, unknown>[];
 
@@ -1358,12 +1483,17 @@ app.post('/api/messages', requireAuth, (req: AuthedRequest, res) => {
   const content = String(req.body?.content ?? '').trim();
   const collaborationId = req.body?.collaboration_id ? Number(req.body.collaboration_id) : null;
 
-  if (!Number.isInteger(receiverId) || receiverId === senderId) {
+  if (!Number.isInteger(receiverId) || receiverId <= 0 || receiverId === senderId) {
     res.status(400).json({ error: 'Invalid recipient.' });
     return;
   }
   if (!content || content.length > 2000) {
     res.status(400).json({ error: 'Message must be between 1 and 2,000 characters.' });
+    return;
+  }
+  const recipientExists = db.prepare('SELECT id FROM users WHERE id = ?').get(receiverId) as { id: number } | undefined;
+  if (!recipientExists) {
+    res.status(404).json({ error: 'Recipient account not found.' });
     return;
   }
   const blocked = getBlockedUserIds(senderId);
@@ -1372,11 +1502,19 @@ app.post('/api/messages', requireAuth, (req: AuthedRequest, res) => {
     return;
   }
 
+  let validCollabId: number | null = null;
+  if (collaborationId !== null && Number.isInteger(collaborationId) && collaborationId > 0) {
+    const collab = db.prepare('SELECT id FROM collaboration_requests WHERE id = ?').get(collaborationId) as
+      | { id: number }
+      | undefined;
+    if (collab) validCollabId = collab.id;
+  }
+
   const ins = db
     .prepare(
       `INSERT INTO messages (sender_id, receiver_id, collaboration_id, content, is_read) VALUES (?, ?, ?, ?, 0)`
     )
-    .run(senderId, receiverId, collaborationId, content);
+    .run(senderId, receiverId, validCollabId, content);
 
   const inserted = db.prepare('SELECT * FROM messages WHERE id = ?').get(Number(ins.lastInsertRowid)) as Record<
     string,
@@ -1400,7 +1538,7 @@ app.get('/api/notifications', requireAuth, (req: AuthedRequest, res) => {
   const rows = db
     .prepare(
       `SELECT id, type, title, body, link_tab, related_id, is_read, created_at
-       FROM notifications WHERE user_id = ? ORDER BY created_at DESC LIMIT 50`
+       FROM notifications WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT 50`
     )
     .all(req.user!.id) as Record<string, unknown>[];
 
@@ -1441,8 +1579,13 @@ app.post('/api/safety/report', requireAuth, (req: AuthedRequest, res) => {
   const reason = String(req.body?.reason ?? '').trim();
   const details = String(req.body?.details ?? '').trim();
 
-  if (!Number.isInteger(reportedUserId) || reportedUserId === reporterId || !reason) {
+  if (!Number.isInteger(reportedUserId) || reportedUserId <= 0 || reportedUserId === reporterId || !reason) {
     res.status(400).json({ error: 'Valid user and report reason are required.' });
+    return;
+  }
+  const targetExists = db.prepare('SELECT id FROM users WHERE id = ?').get(reportedUserId) as { id: number } | undefined;
+  if (!targetExists) {
+    res.status(404).json({ error: 'Reported user not found.' });
     return;
   }
 
@@ -1450,7 +1593,7 @@ app.post('/api/safety/report', requireAuth, (req: AuthedRequest, res) => {
     `INSERT INTO reports (reporter_id, reported_user_id, reason, details, status) VALUES (?, ?, ?, ?, 'submitted')`
   ).run(reporterId, reportedUserId, reason, details);
 
-  res.status(201).json({ ok: true, message: 'Report recorded for Trust & Safety review.' });
+  res.status(201).json({ ok: true, message: 'Report recorded for review.' });
 });
 
 app.get('/api/safety/blocks', requireAuth, (req: AuthedRequest, res) => {
@@ -1481,8 +1624,13 @@ app.get('/api/safety/blocks', requireAuth, (req: AuthedRequest, res) => {
 app.post('/api/safety/block', requireAuth, (req: AuthedRequest, res) => {
   const blockerId = req.user!.id;
   const blockedId = Number(req.body?.blocked_user_id);
-  if (!Number.isInteger(blockedId) || blockedId === blockerId) {
+  if (!Number.isInteger(blockedId) || blockedId <= 0 || blockedId === blockerId) {
     res.status(400).json({ error: 'Invalid user to block.' });
+    return;
+  }
+  const targetExists = db.prepare('SELECT id FROM users WHERE id = ?').get(blockedId) as { id: number } | undefined;
+  if (!targetExists) {
+    res.status(404).json({ error: 'User not found.' });
     return;
   }
   db.prepare(`INSERT OR IGNORE INTO user_blocks (blocker_id, blocked_id) VALUES (?, ?)`).run(blockerId, blockedId);
@@ -1491,6 +1639,10 @@ app.post('/api/safety/block', requireAuth, (req: AuthedRequest, res) => {
 
 app.delete('/api/safety/block/:userId', requireAuth, (req: AuthedRequest, res) => {
   const blockedId = Number(req.params.userId);
+  if (!Number.isInteger(blockedId) || blockedId <= 0) {
+    res.status(400).json({ error: 'Invalid user ID.' });
+    return;
+  }
   db.prepare(`DELETE FROM user_blocks WHERE blocker_id = ? AND blocked_id = ?`).run(req.user!.id, blockedId);
   res.json({ ok: true });
 });
@@ -1516,6 +1668,21 @@ app.put('/api/settings/password', requireAuth, (req: AuthedRequest, res) => {
   }
   db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hashPassword(newPassword), req.user!.id);
   res.json({ ok: true, message: 'Password updated successfully.' });
+});
+
+// Return clean JSON 404 for unknown API paths instead of falling through to SPA HTML
+app.all('/api/*', (_req, res) => {
+  res.status(404).json({ error: 'API route not found.' });
+});
+
+// Global Express error handler so malformed JSON or unexpected errors always return JSON
+app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  if (err && typeof err === 'object' && 'type' in err && (err as { type?: string }).type === 'entity.parse.failed') {
+    res.status(400).json({ error: 'Invalid JSON request body.' });
+    return;
+  }
+  const message = err instanceof Error ? err.message : 'An unexpected server error occurred.';
+  res.status(500).json({ error: message });
 });
 
 // ==========================================

@@ -124,32 +124,39 @@ const DEMO_PROFILES: {
   highlight: string;
 }[] = [
   {
-    name: 'Maya Chen',
-    role: 'Developer · Python & FastAPI',
-    offers: 'Python, Machine Learning, Backend APIs',
-    needs: 'UI/UX Design, Brand Identity',
-    highlight: 'Great for testing Project Skill Finder and 3-person swaps',
+    name: 'Maya Lin',
+    role: 'Student · Python & Applied AI',
+    offers: 'Python Tutoring, Python, Machine Learning, FastAPI',
+    needs: 'Video Editing, Product Launch Trailer',
+    highlight: 'Great for testing Project Skill Finder and the 3-person swap',
   },
   {
-    name: 'Elena Rostova',
-    role: 'Designer · Product UI/UX',
-    offers: 'UI/UX Design, Design Systems, Figma',
-    needs: 'Video Editing, Launch Trailers',
-    highlight: 'Connects with Maya and Lucas in a 3-person skill loop',
+    name: 'Devon Brooks',
+    role: 'Creator · Video & Motion Graphics',
+    offers: 'Video Editing, Motion Graphics, Storyboarding',
+    needs: 'Graphic Design, Brand Identity',
+    highlight: 'Connects with Maya and Sofia in a 3-person skill loop',
   },
   {
-    name: 'Lucas Vance',
-    role: 'Creator · Motion & Video',
-    offers: 'Video Editing, Motion Graphics, Sound Design',
-    needs: 'Python Automation, Data Scripts',
-    highlight: 'Closes the 3-person loop by needing Python work',
+    name: 'Sofia Alvarez',
+    role: 'Designer · Brand & UI/UX',
+    offers: 'Graphic Design, UI/UX Design, Brand Identity, Figma',
+    needs: 'Python Tutoring, Data Analysis',
+    highlight: 'Closes the 3-person loop by needing Python tutoring',
   },
   {
     name: 'Arjun Patel',
-    role: 'Developer · React & TypeScript',
-    offers: 'React Frontend, Web Development, SQL',
-    needs: 'SEO, Growth Marketing, Graphic Design',
-    highlight: 'Great for testing 4-person group exchanges',
+    role: 'Developer · SQL & Backend Systems',
+    offers: 'SQL, PostgreSQL, Data Pipelines, Node.js',
+    needs: 'Growth Marketing, SEO',
+    highlight: 'Starts the 4-person group swap with Claire, Kenji, and Elena',
+  },
+  {
+    name: 'Claire Moreau',
+    role: 'Entrepreneur · Growth & GTM',
+    offers: 'Growth Marketing, SEO, Pitch Deck Strategy',
+    needs: 'Web Development, React Frontend',
+    highlight: 'Connects marketing strategy with engineering in the 4-person swap',
   },
 ];
 
@@ -201,7 +208,7 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: 'Can I test the full platform without filling everything out from scratch?',
-    a: 'Yes. On the Sign In screen, open the sample demo profiles section to sign in as Maya, Arjun, Elena, or Lucas in one click. You can also switch between demo accounts from the top bar while exploring.',
+    a: 'Yes. On the Sign In screen, pick any sample demo profile (Maya Lin, Devon Brooks, Sofia Alvarez, Arjun Patel, Claire Moreau, Kenji Sato, or Elena Rostova) to explore in one click. You can also switch between demo accounts from the top bar while signed in.',
   },
   {
     q: 'How do 3+ person skill swaps actually start?',

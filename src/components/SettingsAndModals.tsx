@@ -53,6 +53,14 @@ export function UserProfileModal({
       .finally(() => setLoading(false));
   }, [userId]);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   const handleReport = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -83,7 +91,12 @@ export function UserProfileModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 overflow-y-auto">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 overflow-y-auto"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="w-full max-w-2xl rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] overflow-hidden my-auto max-h-[90vh] flex flex-col">
         <div className="px-6 py-4 border-b border-slate-200 dark:border-[#1E2B44] flex items-center justify-between">
           <span className="font-display text-sm font-semibold text-slate-900 dark:text-[#F4F6FC]">
@@ -126,12 +139,14 @@ export function UserProfileModal({
                   </p>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-[#9AA8BD] mt-2">
                     {profile.profile.location && (
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5" />
-                        {profile.profile.location}
-                      </span>
+                      <>
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="w-3.5 h-3.5" />
+                          {profile.profile.location}
+                        </span>
+                        <span>·</span>
+                      </>
                     )}
-                    <span>·</span>
                     <span>{profile.profile.experience_level}</span>
                     <span>·</span>
                     <span className="font-mono tabular-nums">
@@ -250,7 +265,7 @@ export function UserProfileModal({
                   <select
                     value={reportReason}
                     onChange={(e) => setReportReason(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-[#121A2B] border border-slate-300 dark:border-[#24324D]"
+                    className="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-[#121A2B] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
                   >
                     <option value="Misleading portfolio information">Misleading portfolio information</option>
                     <option value="Unprofessional or abusive conduct">Unprofessional or abusive conduct</option>
@@ -262,13 +277,13 @@ export function UserProfileModal({
                     value={reportDetails}
                     onChange={(e) => setReportDetails(e.target.value)}
                     placeholder="Provide brief context for Trust & Safety review..."
-                    className="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-[#121A2B] border border-slate-300 dark:border-[#24324D]"
+                    className="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-[#121A2B] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
                   />
                   <div className="flex justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => setShowReport(false)}
-                      className="px-3 py-1.5 text-xs rounded-md border border-slate-200 dark:border-[#24324D]"
+                      className="px-3 py-1.5 text-xs rounded-md border border-slate-200 dark:border-[#24324D] text-slate-700 dark:text-[#F4F6FC]"
                     >
                       Cancel
                     </button>
@@ -372,6 +387,14 @@ export function CollabRequestModal({
   );
   const [submitting, setSubmitting] = useState(false);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !submitting) onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose, submitting]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
@@ -398,7 +421,12 @@ export function CollabRequestModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget && !submitting) onClose();
+      }}
+    >
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-lg rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-6 space-y-4"
@@ -467,7 +495,7 @@ export function CollabRequestModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs font-medium"
+            className="px-4 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs font-medium text-slate-700 dark:text-[#F4F6FC]"
           >
             Cancel
           </button>
@@ -489,12 +517,14 @@ export function SettingsView({
   theme,
   onToggleTheme,
   onUserUpdated,
+  onUnblocked,
   onToast,
 }: {
   user: UserProfileBundle;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
   onUserUpdated: (updated: UserProfileBundle) => void;
+  onUnblocked?: () => void;
   onToast: (type: 'success' | 'error' | 'info', text: string) => void;
 }) {
   const [fullName, setFullName] = useState(user.full_name);
@@ -530,8 +560,15 @@ export function SettingsView({
   };
 
   useEffect(() => {
+    setFullName(user.full_name);
+    setHeadline(user.profile.headline);
+    setLocation(user.profile.location);
+    setProfession(user.profile.profession);
+    setBio(user.profile.bio);
+    setExperienceLevel(user.profile.experience_level);
+    setPreferredCollab(user.profile.preferred_collaboration_type);
     loadSafety();
-  }, []);
+  }, [user.id]);
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -577,9 +614,14 @@ export function SettingsView({
   };
 
   const handleUnblock = async (blockedUserId: number) => {
-    await apiRequest(`/api/safety/block/${blockedUserId}`, { method: 'DELETE' });
-    setBlockedUsers((prev) => prev.filter((b) => b.user_id !== blockedUserId));
-    onToast('info', 'User unblocked.');
+    try {
+      await apiRequest(`/api/safety/block/${blockedUserId}`, { method: 'DELETE' });
+      setBlockedUsers((prev) => prev.filter((b) => b.user_id !== blockedUserId));
+      onUnblocked?.();
+      onToast('info', 'User unblocked.');
+    } catch (err) {
+      onToast('error', err instanceof Error ? err.message : 'Could not unblock user.');
+    }
   };
 
   return (
@@ -762,7 +804,7 @@ export function SettingsView({
                 value={currPass}
                 onChange={(e) => setCurrPass(e.target.value)}
                 placeholder="Current password"
-                className="w-full px-3 py-2 text-xs rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D]"
+                className="w-full px-3 py-2 text-xs rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
               />
               <input
                 type="password"
@@ -770,7 +812,7 @@ export function SettingsView({
                 value={newPass}
                 onChange={(e) => setNewPass(e.target.value)}
                 placeholder="New password (min 8 chars + number)"
-                className="w-full px-3 py-2 text-xs rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D]"
+                className="w-full px-3 py-2 text-xs rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
               />
               <button
                 type="submit"

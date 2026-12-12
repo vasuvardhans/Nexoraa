@@ -157,12 +157,15 @@ export function loadAllUserCapabilitySnapshots(): UserCapabilitySnapshot[] {
     user_id: number;
     title: string;
   }[];
+  const allProjects = db
+    .prepare('SELECT user_id, technologies_json FROM portfolio_projects')
+    .all() as { user_id: number; technologies_json: string }[];
   const allOpps = db
     .prepare(
       `SELECT id, user_id, title, category, skills_offered_json, skills_required_json
        FROM opportunities
        WHERE status = 'active'
-       ORDER BY created_at DESC`
+       ORDER BY created_at DESC, id DESC`
     )
     .all() as {
     id: number;
@@ -203,9 +206,20 @@ export function loadAllUserCapabilitySnapshots(): UserCapabilitySnapshot[] {
     oppsByUser.set(o.user_id, arr);
   }
 
+  const projectTechByUser = new Map<number, string[]>();
+  for (const p of allProjects) {
+    const techs = safeJsonParse<string[]>(p.technologies_json, []);
+    if (techs.length > 0) {
+      const arr = projectTechByUser.get(p.user_id) ?? [];
+      arr.push(...techs);
+      projectTechByUser.set(p.user_id, arr);
+    }
+  }
+
   return users.map((u) => {
     const uSkills = skillsByUser.get(u.id) ?? [];
     const uServices = servicesByUser.get(u.id) ?? [];
+    const uProjectTech = projectTechByUser.get(u.id) ?? [];
     const uOpps = oppsByUser.get(u.id) ?? [];
     const profileNeeds = safeJsonParse<string[]>(u.looking_for_json, []);
 
@@ -222,7 +236,7 @@ export function loadAllUserCapabilitySnapshots(): UserCapabilitySnapshot[] {
       preferredCollaborationType: u.preferred_collaboration_type || 'Skill Exchange',
       isDemo: u.is_demo === 1,
       isVerified: u.is_verified === 1,
-      offers: dedupeTerms([...uServices, ...uSkills, ...oppOffers]),
+      offers: dedupeTerms([...uServices, ...uSkills, ...uProjectTech, ...oppOffers]),
       services: dedupeTerms(uServices),
       needs: dedupeTerms([...oppNeeds, ...profileNeeds]),
       activeOpportunityId: uOpps[0]?.id ?? null,
@@ -455,7 +469,7 @@ export function evaluateProjectSkillGapAndFindBestRated(
 
   const latestReviews = db
     .prepare(
-      `SELECT reviewee_id, comment FROM reviews ORDER BY created_at DESC`
+      `SELECT reviewee_id, comment FROM reviews ORDER BY created_at DESC, id DESC`
     )
     .all() as { reviewee_id: number; comment: string }[];
   const latestReviewMap = new Map<number, string>();
