@@ -233,19 +233,19 @@ export function ReadMeView({
   const content = (
     <div className="space-y-9">
       {/* Page Header */}
-      <section className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-7 sm:p-9">
+      <section className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] p-7 sm:p-9">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#9AA8BD]">
-              <BookOpen className="w-3.5 h-3.5 text-[#5B4CEB] dark:text-[#35C9B5]" />
+            <div className="flex items-center gap-2 text-xs text-[#787066] dark:text-[#A69D90]">
+              <BookOpen className="w-3.5 h-3.5 text-[#C84B31] dark:text-[#5BA892]" />
               <span>NEXORA Guide</span>
               <span aria-hidden="true">·</span>
               <span>How Everything Works</span>
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#F4F6FC] text-balance">
+            <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#171512] dark:text-[#F4EFE6] text-balance">
               Welcome to NEXORA — Read Me &amp; Quick Guide
             </h1>
-            <p className="text-sm sm:text-[15px] text-slate-600 dark:text-[#9AA8BD] leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-[#5F594F] dark:text-[#A69D90] leading-relaxed">
               NEXORA helps students, developers, designers, creators, and independent builders turn complementary skills into real projects. Instead of cold networking, you share what you can do, spot the skills your project is missing, and team up with rated collaborators or multi-person skill swaps.
             </p>
           </div>
@@ -256,7 +256,7 @@ export function ReadMeView({
                 <button
                   type="button"
                   onClick={() => onNavigate('create-opportunity')}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#5B4CEB] hover:bg-[#4F40DC] dark:bg-[#796BFF] dark:hover:bg-[#6A5AEF] text-white text-xs font-medium transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#C84B31] hover:bg-[#AE3D26] dark:bg-[#C84B31] dark:hover:bg-[#AE3D26] text-white text-xs font-medium transition-colors whitespace-nowrap"
                 >
                   <span>Try Project Skill Finder</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -264,7 +264,7 @@ export function ReadMeView({
                 <button
                   type="button"
                   onClick={() => onNavigate('portfolio')}
-                  className="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs font-medium text-slate-700 dark:text-[#F4F6FC] hover:border-[#5B4CEB] transition-colors whitespace-nowrap"
+                  className="px-4 py-2.5 rounded-lg border border-[#D8D0C4] dark:border-[#3D362F] text-xs font-medium text-[#3F3A33] dark:text-[#F4EFE6] hover:border-[#C84B31] transition-colors whitespace-nowrap"
                 >
                   Edit My Portfolio
                 </button>
@@ -274,7 +274,7 @@ export function ReadMeView({
               <button
                 type="button"
                 onClick={onBackToAuth}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#5B4CEB] hover:bg-[#4F40DC] dark:bg-[#796BFF] dark:hover:bg-[#6A5AEF] text-white text-xs font-medium transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#C84B31] hover:bg-[#AE3D26] dark:bg-[#C84B31] dark:hover:bg-[#AE3D26] text-white text-xs font-medium transition-colors whitespace-nowrap"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back to Sign In</span>
@@ -284,8 +284,8 @@ export function ReadMeView({
         </div>
 
         {/* Section Filter Bar */}
-        <div className="mt-7 pt-6 border-t border-slate-200 dark:border-[#1E2B44] flex flex-wrap items-center justify-between gap-4">
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#182338]">
+        <div className="mt-7 pt-6 border-t border-[#D8D0C4] dark:border-[#352F29] flex flex-wrap items-center justify-between gap-4">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#ECE7DE] dark:bg-[#231F1B]">
             {(
               [
                 { id: 'all', label: 'Full Guide' },
@@ -302,8 +302,8 @@ export function ReadMeView({
                 onClick={() => setActiveSection(tab.id)}
                 className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
                   activeSection === tab.id
-                    ? 'bg-white dark:bg-[#121A2B] text-slate-900 dark:text-[#F4F6FC] shadow-sm'
-                    : 'text-slate-600 dark:text-[#9AA8BD] hover:text-slate-900 dark:hover:text-[#F4F6FC]'
+                    ? 'bg-[#FFFDF9] dark:bg-[#1C1916] text-[#171512] dark:text-[#F4EFE6] shadow-sm'
+                    : 'text-[#5F594F] dark:text-[#A69D90] hover:text-[#171512] dark:hover:text-[#F4EFE6]'
                 }`}
               >
                 {tab.label}
@@ -311,7 +311,7 @@ export function ReadMeView({
             ))}
           </div>
 
-          <p className="text-xs text-slate-500 dark:text-[#9AA8BD]">
+          <p className="text-xs text-[#787066] dark:text-[#A69D90]">
             5-minute walkthrough · Updated for the latest NEXORA workspace
           </p>
         </div>
@@ -319,36 +319,36 @@ export function ReadMeView({
 
       {/* Step-by-Step Quick Start */}
       {(activeSection === 'all' || activeSection === 'steps') && (
-        <section className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-7 sm:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-6 border-b border-slate-200 dark:border-[#1E2B44]">
+        <section className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] p-7 sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-6 border-b border-[#D8D0C4] dark:border-[#352F29]">
             <div>
-              <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-[#F4F6FC]">
+              <h2 className="font-display text-lg font-semibold text-[#171512] dark:text-[#F4EFE6]">
                 How to Get Started in Five Steps
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-[#9AA8BD] mt-1">
+              <p className="text-xs sm:text-sm text-[#787066] dark:text-[#A69D90] mt-1">
                 Follow this simple path to go from an idea to a working team.
               </p>
             </div>
-            <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-[#9AA8BD]">
+            <span className="text-xs font-mono tabular-nums text-[#787066] dark:text-[#A69D90]">
               5 steps
             </span>
           </div>
 
-          <ol className="divide-y divide-slate-200 dark:divide-[#1E2B44]">
+          <ol className="divide-y divide-[#E4DDD2] dark:divide-[#352F29]">
             {GETTING_STARTED_STEPS.map((step) => (
               <li
                 key={step.num}
                 className="py-6 first:pt-6 last:pb-1 flex flex-col md:flex-row md:items-center justify-between gap-5"
               >
                 <div className="flex items-start gap-5 max-w-3xl">
-                  <span className="font-mono tabular-nums text-sm font-semibold text-[#5B4CEB] dark:text-[#35C9B5] pt-0.5 shrink-0">
+                  <span className="font-mono tabular-nums text-sm font-semibold text-[#C84B31] dark:text-[#5BA892] pt-0.5 shrink-0">
                     {step.num}.
                   </span>
                   <div className="space-y-1.5">
-                    <h3 className="text-sm sm:text-[15px] font-semibold text-slate-900 dark:text-[#F4F6FC]">
+                    <h3 className="text-sm sm:text-[15px] font-semibold text-[#171512] dark:text-[#F4EFE6]">
                       {step.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-[#9AA8BD] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#5F594F] dark:text-[#A69D90] leading-relaxed">
                       {step.summary}
                     </p>
                   </div>
@@ -358,7 +358,7 @@ export function ReadMeView({
                   <button
                     type="button"
                     onClick={() => onNavigate(step.tab)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs font-medium text-slate-700 dark:text-[#F4F6FC] hover:border-[#5B4CEB] hover:text-[#5B4CEB] dark:hover:text-[#35C9B5] transition-colors whitespace-nowrap shrink-0 self-start md:self-center"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8D0C4] dark:border-[#3D362F] text-xs font-medium text-[#3F3A33] dark:text-[#F4EFE6] hover:border-[#C84B31] hover:text-[#C84B31] dark:hover:text-[#5BA892] transition-colors whitespace-nowrap shrink-0 self-start md:self-center"
                   >
                     <span>{step.actionLabel}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -374,10 +374,10 @@ export function ReadMeView({
       {(activeSection === 'all' || activeSection === 'features') && (
         <section className="space-y-5">
           <div>
-            <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-[#F4F6FC]">
+            <h2 className="font-display text-lg font-semibold text-[#171512] dark:text-[#F4EFE6]">
               What Each Area of NEXORA Does
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-[#9AA8BD] mt-1">
+            <p className="text-xs sm:text-sm text-[#787066] dark:text-[#A69D90] mt-1">
               A clear overview of the tools inside your workspace and when to use each one.
             </p>
           </div>
@@ -386,25 +386,25 @@ export function ReadMeView({
             {FEATURE_SECTIONS.map((feat) => (
               <article
                 key={feat.title}
-                className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-7 flex flex-col justify-between gap-5"
+                className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] p-7 flex flex-col justify-between gap-5"
               >
                 <div className="space-y-2.5">
-                  <p className="text-xs text-slate-500 dark:text-[#9AA8BD]">{feat.meta}</p>
-                  <h3 className="font-display text-base font-semibold text-slate-900 dark:text-[#F4F6FC]">
+                  <p className="text-xs text-[#787066] dark:text-[#A69D90]">{feat.meta}</p>
+                  <h3 className="font-display text-base font-semibold text-[#171512] dark:text-[#F4EFE6]">
                     {feat.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-[#9AA8BD] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#5F594F] dark:text-[#A69D90] leading-relaxed">
                     {feat.body}
                   </p>
                 </div>
 
-                <ul className="pt-4 border-t border-slate-200 dark:border-[#1E2B44] space-y-2.5">
+                <ul className="pt-4 border-t border-[#D8D0C4] dark:border-[#352F29] space-y-2.5">
                   {feat.details.map((line) => (
                     <li
                       key={line}
-                      className="text-xs text-slate-600 dark:text-[#9AA8BD] leading-relaxed flex items-start gap-2.5"
+                      className="text-xs text-[#5F594F] dark:text-[#A69D90] leading-relaxed flex items-start gap-2.5"
                     >
-                      <span className="text-[#0D9488] dark:text-[#35C9B5] font-semibold" aria-hidden="true">
+                      <span className="text-[#2A6F5E] dark:text-[#5BA892] font-semibold" aria-hidden="true">
                         —
                       </span>
                       <span>{line}</span>
@@ -419,17 +419,17 @@ export function ReadMeView({
 
       {/* Tech Stack */}
       {(activeSection === 'all' || activeSection === 'stack') && (
-        <section className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-7 sm:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-slate-200 dark:border-[#1E2B44]">
+        <section className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] p-7 sm:p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-[#D8D0C4] dark:border-[#352F29]">
             <div>
-              <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-[#F4F6FC]">
+              <h2 className="font-display text-lg font-semibold text-[#171512] dark:text-[#F4EFE6]">
                 Project Tech Stack
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-[#9AA8BD] mt-1">
+              <p className="text-xs sm:text-sm text-[#787066] dark:text-[#A69D90] mt-1">
                 The tools and libraries powering NEXORA from the browser interface to the database.
               </p>
             </div>
-            <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-[#9AA8BD]">
+            <span className="text-xs font-mono tabular-nums text-[#787066] dark:text-[#A69D90]">
               6 layers
             </span>
           </div>
@@ -437,22 +437,22 @@ export function ReadMeView({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[640px]">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-[#1E2B44] text-xs font-medium text-slate-500 dark:text-[#9AA8BD]">
+                <tr className="border-b border-[#D8D0C4] dark:border-[#352F29] text-xs font-medium text-[#787066] dark:text-[#A69D90]">
                   <th className="py-3 pr-4">Layer</th>
                   <th className="py-3 px-4">Technologies</th>
                   <th className="py-3 pl-4">What It Handles</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-[#1E2B44] text-xs sm:text-sm">
+              <tbody className="divide-y divide-[#E4DDD2] dark:divide-[#352F29] text-xs sm:text-sm">
                 {TECH_STACK.map((row) => (
                   <tr key={row.layer} className="align-top">
-                    <td className="py-4 pr-4 font-semibold text-slate-900 dark:text-[#F4F6FC] whitespace-nowrap">
+                    <td className="py-4 pr-4 font-semibold text-[#171512] dark:text-[#F4EFE6] whitespace-nowrap">
                       {row.layer}
                     </td>
-                    <td className="py-4 px-4 font-medium text-[#5B4CEB] dark:text-[#A78BFA]">
+                    <td className="py-4 px-4 font-medium text-[#C84B31] dark:text-[#E06348]">
                       {row.tools}
                     </td>
-                    <td className="py-4 pl-4 text-xs sm:text-sm text-slate-600 dark:text-[#9AA8BD] leading-relaxed">
+                    <td className="py-4 pl-4 text-xs sm:text-sm text-[#5F594F] dark:text-[#A69D90] leading-relaxed">
                       {row.role}
                     </td>
                   </tr>
@@ -465,17 +465,17 @@ export function ReadMeView({
 
       {/* Example 3-Person Swap & Sample Demo Accounts */}
       {(activeSection === 'all' || activeSection === 'demos') && (
-        <section className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-7 sm:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-slate-200 dark:border-[#1E2B44]">
+        <section className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] p-7 sm:p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-[#D8D0C4] dark:border-[#352F29]">
             <div>
-              <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-[#F4F6FC]">
+              <h2 className="font-display text-lg font-semibold text-[#171512] dark:text-[#F4EFE6]">
                 Sample Accounts for Quick Testing
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-[#9AA8BD] mt-1">
+              <p className="text-xs sm:text-sm text-[#787066] dark:text-[#A69D90] mt-1">
                 Every demo profile comes with realistic skills, work samples, reviews, and active skill swaps so you can explore right away.
               </p>
             </div>
-            <span className="text-xs text-slate-500 dark:text-[#9AA8BD]">
+            <span className="text-xs text-[#787066] dark:text-[#A69D90]">
               One-click access on Sign In
             </span>
           </div>
@@ -483,23 +483,23 @@ export function ReadMeView({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[640px]">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-[#1E2B44] text-xs font-medium text-slate-500 dark:text-[#9AA8BD]">
+                <tr className="border-b border-[#D8D0C4] dark:border-[#352F29] text-xs font-medium text-[#787066] dark:text-[#A69D90]">
                   <th className="py-3 pr-4">Member</th>
                   <th className="py-3 px-4">Can Offer</th>
                   <th className="py-3 px-4">Looking For</th>
                   <th className="py-3 pl-4">Best For Trying</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-[#1E2B44] text-xs sm:text-sm">
+              <tbody className="divide-y divide-[#E4DDD2] dark:divide-[#352F29] text-xs sm:text-sm">
                 {DEMO_PROFILES.map((demo) => (
                   <tr key={demo.name} className="align-top">
                     <td className="py-4 pr-4">
-                      <p className="font-semibold text-slate-900 dark:text-[#F4F6FC]">{demo.name}</p>
-                      <p className="text-xs text-slate-500 dark:text-[#9AA8BD] mt-0.5">{demo.role}</p>
+                      <p className="font-semibold text-[#171512] dark:text-[#F4EFE6]">{demo.name}</p>
+                      <p className="text-xs text-[#787066] dark:text-[#A69D90] mt-0.5">{demo.role}</p>
                     </td>
-                    <td className="py-4 px-4 text-slate-700 dark:text-[#D5DFEE]">{demo.offers}</td>
-                    <td className="py-4 px-4 text-slate-700 dark:text-[#D5DFEE]">{demo.needs}</td>
-                    <td className="py-4 pl-4 text-xs text-slate-500 dark:text-[#9AA8BD] leading-relaxed">
+                    <td className="py-4 px-4 text-[#3F3A33] dark:text-[#D5DFEE]">{demo.offers}</td>
+                    <td className="py-4 px-4 text-[#3F3A33] dark:text-[#D5DFEE]">{demo.needs}</td>
+                    <td className="py-4 pl-4 text-xs text-[#787066] dark:text-[#A69D90] leading-relaxed">
                       {demo.highlight}
                     </td>
                   </tr>
@@ -512,17 +512,17 @@ export function ReadMeView({
 
       {/* Frequently Asked Questions */}
       {(activeSection === 'all' || activeSection === 'faq') && (
-        <section className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-7 sm:p-8">
-          <div className="pb-5 border-b border-slate-200 dark:border-[#1E2B44]">
-            <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-[#F4F6FC]">
+        <section className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] p-7 sm:p-8">
+          <div className="pb-5 border-b border-[#D8D0C4] dark:border-[#352F29]">
+            <h2 className="font-display text-lg font-semibold text-[#171512] dark:text-[#F4EFE6]">
               Common Questions
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-[#9AA8BD] mt-1">
+            <p className="text-xs sm:text-sm text-[#787066] dark:text-[#A69D90] mt-1">
               Quick answers about portfolios, project skill checks, ratings, and group swaps.
             </p>
           </div>
 
-          <div className="divide-y divide-slate-200 dark:divide-[#1E2B44]">
+          <div className="divide-y divide-[#E4DDD2] dark:divide-[#352F29]">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -530,20 +530,20 @@ export function ReadMeView({
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between gap-4 text-left py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#796BFF]/40 rounded-md"
+                    className="w-full flex items-center justify-between gap-4 text-left py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C84B31]/40 rounded-md"
                     aria-expanded={isOpen}
                   >
-                    <span className="text-sm font-medium text-slate-900 dark:text-[#F4F6FC]">
+                    <span className="text-sm font-medium text-[#171512] dark:text-[#F4EFE6]">
                       {item.q}
                     </span>
                     {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-slate-400 shrink-0" />
+                      <ChevronUp className="w-4 h-4 text-[#8E8579] shrink-0" />
                     ) : (
-                      <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+                      <ChevronDown className="w-4 h-4 text-[#8E8579] shrink-0" />
                     )}
                   </button>
                   {isOpen && (
-                    <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-[#9AA8BD] leading-relaxed max-w-3xl">
+                    <p className="mt-3 text-xs sm:text-sm text-[#5F594F] dark:text-[#A69D90] leading-relaxed max-w-3xl">
                       {item.a}
                     </p>
                   )}
@@ -561,8 +561,8 @@ export function ReadMeView({
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F8FC] dark:bg-[#0B1020] text-slate-900 dark:text-[#F4F6FC]">
-      <header className="h-16 px-5 sm:px-10 flex items-center justify-between gap-6 border-b border-slate-200 dark:border-[#1E2B44] bg-white/95 dark:bg-[#121A2B]/95 backdrop-blur sticky top-0 z-30">
+    <div className="min-h-screen bg-[#F5F2EC] dark:bg-[#13110F] text-[#171512] dark:text-[#F4EFE6]">
+      <header className="h-16 px-5 sm:px-10 flex items-center justify-between gap-6 border-b border-[#D8D0C4] dark:border-[#352F29] bg-[#FFFDF9]/95 dark:bg-[#1C1916]/95 backdrop-blur sticky top-0 z-30">
         <button
           type="button"
           onClick={onBackToAuth}
@@ -576,7 +576,7 @@ export function ReadMeView({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="p-2.5 rounded-lg border border-slate-200 dark:border-[#24324D] text-slate-600 dark:text-[#9AA8BD] hover:text-slate-900 dark:hover:text-[#F4F6FC] hover:bg-slate-50 dark:hover:bg-[#182338] transition-colors"
+              className="p-2.5 rounded-lg border border-[#D8D0C4] dark:border-[#3D362F] text-[#5F594F] dark:text-[#A69D90] hover:text-[#171512] dark:hover:text-[#F4EFE6] hover:bg-[#F5F2EC] dark:hover:bg-[#231F1B] transition-colors"
               aria-label="Toggle color theme"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -586,7 +586,7 @@ export function ReadMeView({
             <button
               type="button"
               onClick={onBackToAuth}
-              className="px-4 py-2 rounded-lg bg-[#5B4CEB] hover:bg-[#4F40DC] dark:bg-[#796BFF] dark:hover:bg-[#6A5AEF] text-white text-xs font-medium transition-colors whitespace-nowrap shrink-0"
+              className="px-4 py-2 rounded-lg bg-[#C84B31] hover:bg-[#AE3D26] dark:bg-[#C84B31] dark:hover:bg-[#AE3D26] text-white text-xs font-medium transition-colors whitespace-nowrap shrink-0"
             >
               Sign In
             </button>

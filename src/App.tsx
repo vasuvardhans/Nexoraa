@@ -193,10 +193,10 @@ export default function App() {
 
   if (restoringSession) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F7F8FC] dark:bg-[#0B1020] text-slate-600 dark:text-[#9AA8BD]">
+      <div className="min-h-screen flex items-center justify-center bg-[#F5F2EC] dark:bg-[#13110F] text-[#5F594F] dark:text-[#A69D90]">
         <div className="flex flex-col items-center gap-4">
           <NexoraLogo />
-          <p className="text-xs">Loading your workspace...</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em]">Opening workspace…</p>
         </div>
       </div>
     );
@@ -249,12 +249,12 @@ export default function App() {
     );
   }
 
-  // Pages 3–10: Authenticated SaaS Workspace
+  // Pages 3–10: Authenticated Editorial Workspace
   return (
-    <div className="min-h-screen flex bg-[#F7F8FC] dark:bg-[#0B1020] text-slate-900 dark:text-[#F4F6FC]">
+    <div className="min-h-screen flex bg-[#F5F2EC] dark:bg-[#13110F] text-[#171512] dark:text-[#F4EFE6]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 bg-white dark:bg-[#121A2B] border-r border-slate-200 dark:border-[#1E2B44] sticky top-0 h-screen">
-        <div className="h-16 px-5 flex items-center border-b border-slate-200 dark:border-[#1E2B44]">
+      <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 bg-[#EFEAE0] dark:bg-[#181512] border-r border-[#D8D0C4] dark:border-[#352F29] sticky top-0 h-screen">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-[#D8D0C4] dark:border-[#352F29]">
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
@@ -262,9 +262,15 @@ export default function App() {
           >
             <NexoraLogo />
           </button>
+          <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#787066] dark:text-[#8E8579]">
+            v1
+          </span>
         </div>
 
-        <nav className="flex-1 px-4 py-5 space-y-1.5 overflow-y-auto" aria-label="Primary sidebar navigation">
+        <nav className="flex-1 px-3 py-5 space-y-0.5 overflow-y-auto" aria-label="Primary sidebar navigation">
+          <p className="px-3 pb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#787066] dark:text-[#8E8579]">
+            Directory
+          </p>
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -280,22 +286,22 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#796BFF]/40 ${
+                className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-sm text-[13.5px] font-medium transition-colors whitespace-nowrap border-l-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C84B31] ${
                   active
-                    ? 'bg-[#796BFF]/12 text-[#5B4CEB] dark:text-[#F4F6FC]'
-                    : 'text-slate-600 dark:text-[#9AA8BD] hover:text-slate-900 dark:hover:text-[#F4F6FC] hover:bg-slate-100/80 dark:hover:bg-[#182338]'
+                    ? 'border-[#C84B31] dark:border-[#E06348] bg-[#FFFDF9] dark:bg-[#231F1B] text-[#171512] dark:text-[#F4EFE6]'
+                    : 'border-transparent text-[#5F594F] dark:text-[#A69D90] hover:text-[#171512] dark:hover:text-[#F4EFE6] hover:bg-[#E7E0D5]/60 dark:hover:bg-[#201C18]'
                 }`}
               >
-                <span className="inline-flex items-center gap-3 min-w-0">
+                <span className="inline-flex items-center gap-2.5 min-w-0">
                   <Icon
                     className={`w-4 h-4 shrink-0 ${
-                      active ? 'text-[#5B4CEB] dark:text-[#35C9B5]' : 'text-slate-400 dark:text-[#9AA8BD]'
+                      active ? 'text-[#C84B31] dark:text-[#E06348]' : 'text-[#787066] dark:text-[#8E8579]'
                     }`}
                   />
                   <span className="truncate">{item.label}</span>
                 </span>
                 {count > 0 && (
-                  <span className="font-mono tabular-nums text-[11px] font-semibold text-[#5B4CEB] dark:text-[#35C9B5]">
+                  <span className="font-mono tabular-nums text-[10px] font-semibold px-1.5 py-0.5 rounded-sm bg-[#C84B31]/12 text-[#C84B31] dark:text-[#E06348]">
                     {count}
                   </span>
                 )}
@@ -304,27 +310,27 @@ export default function App() {
           })}
         </nav>
 
-        <div className="p-4 border-t border-slate-200 dark:border-[#1E2B44] space-y-2.5">
-          <div className="flex items-center gap-3 px-2 py-1.5">
+        <div className="p-4 border-t border-[#D8D0C4] dark:border-[#352F29] space-y-2">
+          <div className="flex items-center gap-2.5 px-1.5 py-1">
             <UserAvatar name={user.full_name} avatarUrl={user.profile.avatar_url} size="sm" />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <p className="text-xs font-semibold text-slate-900 dark:text-[#F4F6FC] truncate">
+                <p className="text-xs font-semibold text-[#171512] dark:text-[#F4EFE6] truncate">
                   {user.full_name}
                 </p>
-                {user.is_verified && <ShieldCheck className="w-3.5 h-3.5 text-[#0D9488] dark:text-[#35C9B5] shrink-0" />}
+                {user.is_verified && <ShieldCheck className="w-3.5 h-3.5 text-[#2A6F5E] dark:text-[#5BA892] shrink-0" />}
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-[#9AA8BD] truncate">
-                {user.is_demo ? 'Demo Account' : user.category}
+              <p className="font-mono text-[10px] text-[#787066] dark:text-[#8E8579] truncate">
+                {user.is_demo ? 'Demo profile' : user.category}
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-medium text-slate-600 dark:text-[#9AA8BD] hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-[#182338] transition-colors whitespace-nowrap"
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-sm text-xs font-medium text-[#5F594F] dark:text-[#A69D90] hover:text-[#B91C1C] dark:hover:text-[#F09A86] hover:bg-[#E7E0D5]/60 dark:hover:bg-[#231F1B] transition-colors whitespace-nowrap"
           >
-            <LogOut className="w-4 h-4 shrink-0" />
+            <LogOut className="w-3.5 h-3.5 shrink-0" />
             <span>Sign out</span>
           </button>
         </div>
@@ -333,13 +339,13 @@ export default function App() {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="w-64 bg-white dark:bg-[#121A2B] border-r border-slate-200 dark:border-[#1E2B44] flex flex-col h-full">
-            <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200 dark:border-[#1E2B44]">
+          <div className="w-64 bg-[#EFEAE0] dark:bg-[#181512] border-r border-[#D8D0C4] dark:border-[#352F29] flex flex-col h-full">
+            <div className="h-16 px-5 flex items-center justify-between border-b border-[#D8D0C4] dark:border-[#352F29]">
               <NexoraLogo />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-1 text-slate-500"
+                className="p-1 text-[#5F594F]"
                 aria-label="Close navigation menu"
               >
                 <X className="w-5 h-5" />
@@ -357,10 +363,10 @@ export default function App() {
                       setActiveTab(item.id);
                       setMobileMenuOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-sm text-sm font-medium border-l-2 ${
                       active
-                        ? 'bg-[#796BFF]/14 text-[#5B4CEB] dark:text-[#F4F6FC]'
-                        : 'text-slate-600 dark:text-[#9AA8BD]'
+                        ? 'border-[#C84B31] bg-[#FFFDF9] dark:bg-[#231F1B] text-[#171512] dark:text-[#F4EFE6]'
+                        : 'border-transparent text-[#5F594F] dark:text-[#A69D90]'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -369,11 +375,11 @@ export default function App() {
                 );
               })}
             </nav>
-            <div className="p-3 border-t border-slate-200 dark:border-[#1E2B44]">
+            <div className="p-3 border-t border-[#D8D0C4] dark:border-[#352F29]">
               <button
                 type="button"
                 onClick={handleLogout}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-rose-500"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-sm text-sm font-medium text-[#B91C1C]"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Logout</span>
@@ -387,27 +393,27 @@ export default function App() {
       {/* Main Viewport */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Contextual Top Bar */}
-        <header className="h-16 px-5 sm:px-10 flex items-center justify-between gap-4 border-b border-slate-200 dark:border-[#1E2B44] bg-white/95 dark:bg-[#121A2B]/95 backdrop-blur sticky top-0 z-30">
+        <header className="h-16 px-5 sm:px-10 flex items-center justify-between gap-4 border-b border-[#D8D0C4] dark:border-[#352F29] bg-[#F5F2EC]/95 dark:bg-[#13110F]/95 backdrop-blur sticky top-0 z-30">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-lg text-slate-600 dark:text-[#9AA8BD] hover:bg-slate-100 dark:hover:bg-[#182338]"
+              className="lg:hidden p-2 rounded-sm text-[#5F594F] dark:text-[#A69D90] hover:bg-[#EAE4D9] dark:hover:bg-[#231F1B]"
               aria-label="Open menu"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#9AA8BD] truncate">
-              <span className="font-semibold text-slate-900 dark:text-[#F4F6FC]">NEXORA</span>
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#787066] dark:text-[#8E8579] truncate">
+              <span className="font-semibold text-[#171512] dark:text-[#F4EFE6]">Nexora</span>
               <span aria-hidden="true">/</span>
               <span className="truncate">{TAB_TITLES[activeTab]}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3.5 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
             {user.is_demo && (
-              <div className="hidden md:flex items-center gap-2 text-xs text-amber-700 dark:text-amber-300 pr-3 border-r border-slate-200 dark:border-[#24324D]">
-                <span>Demo account:</span>
+              <div className="hidden md:flex items-center gap-2 text-xs text-[#92400E] dark:text-[#F3B76B] pr-3 border-r border-[#D8D0C4] dark:border-[#352F29]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.08em]">Demo</span>
                 <button
                   type="button"
                   onClick={() =>
@@ -417,9 +423,9 @@ export default function App() {
                         : 'maya@demo.nexora.ai'
                     )
                   }
-                  className="font-medium underline hover:text-[#5B4CEB] dark:hover:text-[#35C9B5] whitespace-nowrap"
+                  className="font-medium underline hover:text-[#C84B31] dark:hover:text-[#E06348] whitespace-nowrap"
                 >
-                  Switch to {user.email === 'maya@demo.nexora.ai' ? 'Arjun (4-person swap)' : 'Maya (3-person swap)'}
+                  Switch to {user.email === 'maya@demo.nexora.ai' ? 'Arjun (4-way)' : 'Maya (3-way)'}
                 </button>
               </div>
             )}
@@ -427,7 +433,7 @@ export default function App() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2.5 rounded-lg border border-slate-200 dark:border-[#24324D] text-slate-600 dark:text-[#9AA8BD] hover:text-slate-900 dark:hover:text-[#F4F6FC] hover:bg-slate-50 dark:hover:bg-[#182338] transition-colors"
+              className="p-2 rounded-sm border border-[#C9BFB0] dark:border-[#423B33] text-[#5F594F] dark:text-[#A69D90] hover:text-[#171512] dark:hover:text-[#F4EFE6] hover:bg-[#FFFDF9] dark:hover:bg-[#231F1B] transition-colors"
               aria-label="Toggle dark or light theme"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -436,7 +442,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab('create-opportunity')}
-              className="px-4 py-2 rounded-lg bg-[#5B4CEB] hover:bg-[#4F40DC] dark:bg-[#796BFF] dark:hover:bg-[#6A5AEF] text-white text-xs font-medium transition-colors whitespace-nowrap shrink-0"
+              className="px-4 py-2 rounded-sm bg-[#C84B31] hover:bg-[#AE3D26] text-[#FFFDF9] text-xs font-medium transition-colors whitespace-nowrap shrink-0"
             >
               New Project Post
             </button>

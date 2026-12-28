@@ -127,12 +127,12 @@ export function ExchangesView({
   return (
     <div className="space-y-9">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-7 border-b border-slate-200 dark:border-[#1E2B44]">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-7 border-b border-[#D8D0C4] dark:border-[#352F29]">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#F4F6FC]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#171512] dark:text-[#F4EFE6]">
             Skill Exchanges
           </h1>
-          <p className="text-sm text-slate-600 dark:text-[#9AA8BD] mt-1.5 max-w-2xl leading-relaxed">
+          <p className="text-sm text-[#5F594F] dark:text-[#A69D90] mt-1.5 max-w-2xl leading-relaxed">
             Find group skill swaps with 3 or more people where everyone shares something they know and gets
             the help they need in return.
           </p>
@@ -140,14 +140,14 @@ export function ExchangesView({
 
         {/* Interactive Filter Controls */}
         <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D]">
+          <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#E2DBD0]/70 dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F]">
             <button
               type="button"
               onClick={() => setOnlyMine(false)}
               className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 !onlyMine
-                  ? 'bg-white dark:bg-[#182338] text-slate-900 dark:text-[#F4F6FC] shadow-sm'
-                  : 'text-slate-600 dark:text-[#9AA8BD]'
+                  ? 'bg-[#FFFDF9] dark:bg-[#231F1B] text-[#171512] dark:text-[#F4EFE6] shadow-sm'
+                  : 'text-[#5F594F] dark:text-[#A69D90]'
               }`}
             >
               All Group Swaps
@@ -157,8 +157,8 @@ export function ExchangesView({
               onClick={() => setOnlyMine(true)}
               className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 onlyMine
-                  ? 'bg-white dark:bg-[#182338] text-slate-900 dark:text-[#F4F6FC] shadow-sm'
-                  : 'text-slate-600 dark:text-[#9AA8BD]'
+                  ? 'bg-[#FFFDF9] dark:bg-[#231F1B] text-[#171512] dark:text-[#F4EFE6] shadow-sm'
+                  : 'text-[#5F594F] dark:text-[#A69D90]'
               }`}
             >
               Involving Me
@@ -169,7 +169,7 @@ export function ExchangesView({
             value={maxLength}
             onChange={(e) => setMaxLength(Number(e.target.value))}
             aria-label="Maximum group size"
-            className="px-3 py-2 text-xs font-medium rounded-lg bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] text-slate-800 dark:text-[#F4F6FC]"
+            className="px-3 py-2 text-xs font-medium rounded-lg bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] text-[#26221E] dark:text-[#F4EFE6]"
           >
             <option value={3}>Up to 3 people</option>
             <option value={4}>Up to 4 people</option>
@@ -180,7 +180,7 @@ export function ExchangesView({
           <button
             type="button"
             onClick={loadExchanges}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] bg-white dark:bg-[#121A2B] text-xs font-medium text-slate-700 dark:text-[#F4F6FC] hover:border-[#796BFF] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8D0C4] dark:border-[#3D362F] bg-[#FFFDF9] dark:bg-[#1C1916] text-xs font-medium text-[#3F3A33] dark:text-[#F4EFE6] hover:border-[#C84B31] whitespace-nowrap"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -189,29 +189,29 @@ export function ExchangesView({
       </div>
 
       {/* Summary Line */}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-[#9AA8BD]">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#5F594F] dark:text-[#A69D90]">
         <span>
-          Active Members: <strong className="font-mono tabular-nums text-slate-900 dark:text-[#F4F6FC]">{graphSummary.total_nodes}</strong>
+          Active Members: <strong className="font-mono tabular-nums text-[#171512] dark:text-[#F4EFE6]">{graphSummary.total_nodes}</strong>
         </span>
         <span aria-hidden="true">·</span>
         <span>
-          Skill Matches: <strong className="font-mono tabular-nums text-slate-900 dark:text-[#F4F6FC]">{graphSummary.total_directed_edges}</strong>
+          Skill Matches: <strong className="font-mono tabular-nums text-[#171512] dark:text-[#F4EFE6]">{graphSummary.total_directed_edges}</strong>
         </span>
         <span aria-hidden="true">·</span>
         <span>
-          Group Swaps Ready: <strong className="font-mono tabular-nums text-[#0F766E] dark:text-[#35C9B5]">{cycles.length}</strong>
+          Group Swaps Ready: <strong className="font-mono tabular-nums text-[#2A6F5E] dark:text-[#5BA892]">{cycles.length}</strong>
         </span>
         <span aria-hidden="true">·</span>
         <span>
-          Your Active Swaps: <strong className="font-mono tabular-nums text-[#5B4CEB] dark:text-[#A78BFA]">{storedExchanges.length}</strong>
+          Your Active Swaps: <strong className="font-mono tabular-nums text-[#C84B31] dark:text-[#E06348]">{storedExchanges.length}</strong>
         </span>
       </div>
 
       {loading ? (
-        <div className="h-96 rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] animate-pulse" />
+        <div className="h-96 rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] animate-pulse" />
       ) : cycles.length === 0 ? (
-        <div className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-5 aspect-[16/9] lg:aspect-auto lg:h-full bg-[#0B1020]">
+        <div className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-5 aspect-[16/9] lg:aspect-auto lg:h-full bg-[#13110F]">
             <img
               src="/src/assets/images/nexora_exchange_cycle_1797044177417.jpg"
               alt="Three interconnected specialists forming a circular value exchange loop"
@@ -220,10 +220,10 @@ export function ExchangesView({
             />
           </div>
           <div className="lg:col-span-7 p-8">
-            <h2 className="font-display text-lg font-bold text-slate-900 dark:text-[#F4F6FC]">
+            <h2 className="font-display text-lg font-bold text-[#171512] dark:text-[#F4EFE6]">
               No circular exchanges match your current filter
             </h2>
-            <p className="text-sm text-slate-600 dark:text-[#9AA8BD] mt-2 leading-relaxed">
+            <p className="text-sm text-[#5F594F] dark:text-[#A69D90] mt-2 leading-relaxed">
               {onlyMine
                 ? 'To join a group skill swap, add both what you can offer and what you need in My Portfolio or Project & Post — or switch to "All Group Swaps" to see the 3-person and 4-person sample loops.'
                 : 'Try increasing the group size limit or posting a project with clear offered and needed skills.'}
@@ -233,7 +233,7 @@ export function ExchangesView({
                 <button
                   type="button"
                   onClick={() => setOnlyMine(false)}
-                  className="px-4 py-2 rounded-lg bg-[#5B4CEB] dark:bg-[#796BFF] text-white text-xs font-medium"
+                  className="px-4 py-2 rounded-lg bg-[#C84B31] dark:bg-[#C84B31] text-white text-xs font-medium"
                 >
                   Show All Group Swaps
                 </button>
@@ -241,7 +241,7 @@ export function ExchangesView({
               <button
                 type="button"
                 onClick={() => onNavigate('create-opportunity')}
-                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs font-medium text-slate-800 dark:text-[#F4F6FC]"
+                className="px-4 py-2 rounded-lg border border-[#D8D0C4] dark:border-[#3D362F] text-xs font-medium text-[#26221E] dark:text-[#F4EFE6]"
               >
                 New Project Post
               </button>
@@ -252,7 +252,7 @@ export function ExchangesView({
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
           {/* Left 4 cols: Available Group Swaps */}
           <aside className="xl:col-span-4 space-y-3.5">
-            <h2 className="font-display text-xs font-semibold text-slate-500 dark:text-[#9AA8BD] px-1">
+            <h2 className="font-display text-xs font-semibold text-[#787066] dark:text-[#A69D90] px-1">
               Available Skill Swaps ({cycles.length})
             </h2>
             <div className="space-y-3">
@@ -263,37 +263,37 @@ export function ExchangesView({
                     key={c.cycle_signature}
                     type="button"
                     onClick={() => setSelectedSig(c.cycle_signature)}
-                    className={`w-full text-left p-4 rounded-xl border transition-colors ${
+                    className={`w-full text-left p-4 rounded-sm border transition-colors ${
                       isSelected
-                        ? 'bg-white dark:bg-[#182338] border-[#796BFF]'
-                        : 'bg-white dark:bg-[#121A2B] border-slate-200 dark:border-[#24324D] hover:border-slate-300 dark:hover:border-[#34486E]'
+                        ? 'bg-[#FFFDF9] dark:bg-[#231F1B] border-[#C84B31]'
+                        : 'bg-[#FFFDF9] dark:bg-[#1C1916] border-[#D8D0C4] dark:border-[#3D362F] hover:border-[#C9BFB0] dark:hover:border-[#34486E]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-slate-900 dark:text-[#F4F6FC]">
-                        <GitBranch className="w-3.5 h-3.5 text-[#35C9B5]" />
+                      <span className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-[#171512] dark:text-[#F4EFE6]">
+                        <GitBranch className="w-3.5 h-3.5 text-[#5BA892]" />
                         <span>{c.cycle_length}-Person Loop</span>
                       </span>
-                      <span className="font-mono tabular-nums text-xs font-semibold text-[#0F766E] dark:text-[#35C9B5]">
+                      <span className="font-mono tabular-nums text-xs font-semibold text-[#2A6F5E] dark:text-[#5BA892]">
                         {c.average_strength}% fit
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-700 dark:text-[#F4F6FC]/90 leading-snug">
+                    <p className="text-xs text-[#3F3A33] dark:text-[#F4EFE6]/90 leading-snug">
                       {c.participants.map((p) => p.full_name.split(' ')[0]).join(' → ')} →{' '}
                       {c.participants[0]?.full_name.split(' ')[0]}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-2 text-[11px] text-slate-500 dark:text-[#9AA8BD]">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-2 text-[11px] text-[#787066] dark:text-[#A69D90]">
                       {c.includes_current_user && (
-                        <span className="text-[#5B4CEB] dark:text-[#A78BFA] font-medium">Includes you</span>
+                        <span className="text-[#C84B31] dark:text-[#E06348] font-medium">Includes you</span>
                       )}
                       {c.includes_current_user && <span aria-hidden="true">·</span>}
                       <span>{c.is_mutually_beneficial ? '100% needs satisfied' : 'Partial'}</span>
                       {c.existing_status && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="text-[#0F766E] dark:text-[#35C9B5] capitalize">
+                          <span className="text-[#2A6F5E] dark:text-[#5BA892] capitalize">
                             {c.existing_status.replace('_', ' ')}
                           </span>
                         </>
@@ -308,21 +308,21 @@ export function ExchangesView({
           {/* Right 8 cols: Interactive Circular Network Graph & Benefit Matrix */}
           {selectedCycle && (
             <div className="xl:col-span-8 space-y-6">
-              <section className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] overflow-hidden">
-                <div className="p-7 border-b border-slate-200 dark:border-[#1E2B44] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <section className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] overflow-hidden">
+                <div className="p-7 border-b border-[#D8D0C4] dark:border-[#352F29] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                      <h2 className="font-display text-lg font-bold text-slate-900 dark:text-[#F4F6FC]">
+                      <h2 className="font-display text-lg font-bold text-[#171512] dark:text-[#F4EFE6]">
                         {selectedCycle.cycle_length}-Person Skill Swap
                       </h2>
                       {selectedCycle.is_mutually_beneficial && (
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] dark:text-[#35C9B5]">
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#2A6F5E] dark:text-[#5BA892]">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>Everyone gets what they need</span>
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-[#9AA8BD] mt-1">
+                    <p className="text-xs text-[#787066] dark:text-[#A69D90] mt-1">
                       Click any person in the diagram to view their full profile and past work.
                     </p>
                   </div>
@@ -332,7 +332,7 @@ export function ExchangesView({
                       <button
                         type="button"
                         onClick={() => onNavigate('collaborations')}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] dark:bg-[#35C9B5] dark:hover:bg-[#2BB5A2] text-white dark:text-[#0B1020] text-xs font-semibold transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#2A6F5E] hover:bg-[#2A6F5E] dark:bg-[#5BA892] dark:hover:bg-[#2BB5A2] text-white dark:text-[#13110F] text-xs font-semibold transition-colors whitespace-nowrap"
                       >
                         <span>View Active Swap</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -342,13 +342,13 @@ export function ExchangesView({
                         type="button"
                         disabled={proposing}
                         onClick={() => handleProposeExchange(selectedCycle)}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#5B4CEB] hover:bg-[#4F40DC] dark:bg-[#796BFF] dark:hover:bg-[#6A5AEF] text-white text-xs font-semibold transition-colors disabled:opacity-60 whitespace-nowrap"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#C84B31] hover:bg-[#AE3D26] dark:bg-[#C84B31] dark:hover:bg-[#AE3D26] text-white text-xs font-semibold transition-colors disabled:opacity-60 whitespace-nowrap"
                       >
                         <Users className="w-3.5 h-3.5" />
                         <span>{proposing ? 'Sending invites...' : 'Start This Skill Swap'}</span>
                       </button>
                     ) : (
-                      <span className="text-xs text-slate-500 dark:text-[#9AA8BD]">
+                      <span className="text-xs text-[#787066] dark:text-[#A69D90]">
                         Only members in this loop can start it
                       </span>
                     )}
@@ -356,7 +356,7 @@ export function ExchangesView({
                 </div>
 
                 {/* Interactive SVG Directed Cycle Graph */}
-                <div className="bg-slate-50 dark:bg-[#0B1020] p-4 sm:p-6">
+                <div className="bg-[#F5F2EC] dark:bg-[#13110F] p-4 sm:p-6">
                   <svg
                     viewBox={`0 0 ${svgW} ${svgH}`}
                     className="w-full h-auto max-h-[420px] block mx-auto"
@@ -373,7 +373,7 @@ export function ExchangesView({
                         markerHeight="6.5"
                         orient="auto-start-reverse"
                       >
-                        <path d="M 0 1 L 10 5 L 0 9 z" fill={theme === 'dark' ? '#35C9B5' : '#0D9488'} />
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill={theme === 'dark' ? '#5BA892' : '#2A6F5E'} />
                       </marker>
                       <marker
                         id="cycle-arrow-indigo"
@@ -384,7 +384,7 @@ export function ExchangesView({
                         markerHeight="6.5"
                         orient="auto-start-reverse"
                       >
-                        <path d="M 0 1 L 10 5 L 0 9 z" fill={theme === 'dark' ? '#A78BFA' : '#5B4CEB'} />
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill={theme === 'dark' ? '#E06348' : '#C84B31'} />
                       </marker>
                     </defs>
 
@@ -394,7 +394,7 @@ export function ExchangesView({
                       cy={cy}
                       r={radius}
                       fill="none"
-                      stroke={theme === 'dark' ? '#24324D' : '#CBD5E1'}
+                      stroke={theme === 'dark' ? '#3D362F' : '#CBD5E1'}
                       strokeDasharray="4 5"
                       strokeWidth="1"
                     />
@@ -404,7 +404,7 @@ export function ExchangesView({
                       x={cx}
                       y={cy - 6}
                       textAnchor="middle"
-                      fill={theme === 'dark' ? '#9AA8BD' : '#64748B'}
+                      fill={theme === 'dark' ? '#A69D90' : '#64748B'}
                       fontSize="11"
                       fontFamily="Plus Jakarta Sans, sans-serif"
                     >
@@ -414,7 +414,7 @@ export function ExchangesView({
                       x={cx}
                       y={cy + 14}
                       textAnchor="middle"
-                      fill={theme === 'dark' ? '#35C9B5' : '#0D9488'}
+                      fill={theme === 'dark' ? '#5BA892' : '#2A6F5E'}
                       fontSize="14"
                       fontWeight="700"
                       fontFamily="JetBrains Mono, monospace"
@@ -454,8 +454,8 @@ export function ExchangesView({
 
                       const isHovered = hoveredEdgeIdx === idx;
                       const isExact = edge?.match_type === 'exact';
-                      const exactCol = theme === 'dark' ? '#35C9B5' : '#0D9488';
-                      const semCol = theme === 'dark' ? '#A78BFA' : '#5B4CEB';
+                      const exactCol = theme === 'dark' ? '#5BA892' : '#2A6F5E';
+                      const semCol = theme === 'dark' ? '#E06348' : '#C84B31';
 
                       return (
                         <g
@@ -478,7 +478,7 @@ export function ExchangesView({
                               width={Math.min(144, Math.max(92, (edge?.skill_exchanged.length ?? 8) * 7.6))}
                               height={22}
                               rx={5}
-                              fill={theme === 'dark' ? '#121A2B' : '#FFFFFF'}
+                              fill={theme === 'dark' ? '#1C1916' : '#FFFFFF'}
                               stroke={isExact ? exactCol : semCol}
                               strokeOpacity={theme === 'dark' ? '0.55' : '0.45'}
                               strokeWidth="1"
@@ -486,7 +486,7 @@ export function ExchangesView({
                             <text
                               textAnchor="middle"
                               dy="3.5"
-                              fill={theme === 'dark' ? '#F4F6FC' : '#0F172A'}
+                              fill={theme === 'dark' ? '#F4EFE6' : '#0F172A'}
                               fontSize="10"
                               fontWeight="600"
                               fontFamily="DM Sans, sans-serif"
@@ -503,25 +503,25 @@ export function ExchangesView({
                       const isMe = node.user_id === currentUserId;
                       const circleFill = isMe
                         ? theme === 'dark'
-                          ? '#796BFF'
-                          : '#5B4CEB'
+                          ? '#C84B31'
+                          : '#C84B31'
                         : theme === 'dark'
-                          ? '#182338'
+                          ? '#231F1B'
                           : '#FFFFFF';
                       const circleStroke = isMe
                         ? theme === 'dark'
-                          ? '#F4F6FC'
+                          ? '#F4EFE6'
                           : '#4338CA'
                         : theme === 'dark'
-                          ? '#35C9B5'
-                          : '#0D9488';
+                          ? '#5BA892'
+                          : '#2A6F5E';
                       const initialsColor = isMe
                         ? '#FFFFFF'
                         : theme === 'dark'
-                          ? '#F4F6FC'
+                          ? '#F4EFE6'
                           : '#0F172A';
-                      const nameColor = theme === 'dark' ? '#F4F6FC' : '#0F172A';
-                      const subColor = theme === 'dark' ? '#9AA8BD' : '#64748B';
+                      const nameColor = theme === 'dark' ? '#F4EFE6' : '#0F172A';
+                      const subColor = theme === 'dark' ? '#A69D90' : '#64748B';
 
                       return (
                         <g
@@ -576,32 +576,32 @@ export function ExchangesView({
 
                 {/* Participant-by-Participant Benefit Breakdown */}
                 <div className="p-7">
-                  <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F4F6FC] mb-1">
+                  <h3 className="font-display text-sm font-semibold text-[#171512] dark:text-[#F4EFE6] mb-1">
                     Who Gives What in This Swap
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-[#9AA8BD] mb-4">
+                  <p className="text-xs text-[#787066] dark:text-[#A69D90] mb-4">
                     Each person helps one member of the group and gets help from another.
                   </p>
 
-                  <div className="divide-y divide-slate-200 dark:divide-[#1E2B44] border-t border-slate-200 dark:border-[#1E2B44]">
+                  <div className="divide-y divide-[#E4DDD2] dark:divide-[#352F29] border-t border-[#D8D0C4] dark:border-[#352F29]">
                     {selectedCycle.participants.map((p) => (
                       <div key={p.user_id} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
                           <UserAvatar name={p.full_name} size="sm" />
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-display text-sm font-semibold text-slate-900 dark:text-[#F4F6FC]">
+                              <span className="font-display text-sm font-semibold text-[#171512] dark:text-[#F4EFE6]">
                                 {p.full_name}
                               </span>
-                              {p.is_verified && <ShieldCheck className="w-3.5 h-3.5 text-[#35C9B5]" />}
+                              {p.is_verified && <ShieldCheck className="w-3.5 h-3.5 text-[#5BA892]" />}
                               {p.is_demo && (
                                 <span className="text-[11px] text-amber-600 dark:text-amber-400">· Sample</span>
                               )}
                             </div>
-                            <p className="text-xs text-slate-600 dark:text-[#9AA8BD] mt-0.5">
-                              Provides <strong className="text-slate-900 dark:text-[#F4F6FC]">{p.gives_skill}</strong> to{' '}
+                            <p className="text-xs text-[#5F594F] dark:text-[#A69D90] mt-0.5">
+                              Provides <strong className="text-[#171512] dark:text-[#F4EFE6]">{p.gives_skill}</strong> to{' '}
                               {p.gives_to_name} · Receives{' '}
-                              <strong className="text-[#0F766E] dark:text-[#35C9B5]">{p.receives_skill}</strong> from{' '}
+                              <strong className="text-[#2A6F5E] dark:text-[#5BA892]">{p.receives_skill}</strong> from{' '}
                               {p.receives_from_name}
                             </p>
                           </div>
@@ -609,7 +609,7 @@ export function ExchangesView({
                         <button
                           type="button"
                           onClick={() => onViewProfile(p.user_id)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 dark:border-[#24324D] text-xs font-medium text-slate-700 dark:text-[#F4F6FC] hover:border-[#796BFF] self-start sm:self-center whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#D8D0C4] dark:border-[#3D362F] text-xs font-medium text-[#3F3A33] dark:text-[#F4EFE6] hover:border-[#C84B31] self-start sm:self-center whitespace-nowrap shrink-0"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>Profile</span>

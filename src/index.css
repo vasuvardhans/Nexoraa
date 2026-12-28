@@ -2,20 +2,31 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
-    letter-spacing: 0.005em;
+    letter-spacing: -0.005em;
   }
 
-  h1, h2, h3, h4 {
+  h1, h2 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  h3, h4 {
     font-family: var(--font-display);
     text-wrap: balance;
+  }
+
+  input, select, textarea, button {
+    font-family: var(--font-sans);
   }
 }
 
@@ -23,7 +34,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle architectural scrollbar */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 21, 18, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 21, 18, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 239, 230, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 239, 230, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Minimal editorial scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -34,10 +59,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(154, 168, 189, 0.25);
-  border-radius: 3px;
+  background: rgba(95, 89, 79, 0.28);
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(154, 168, 189, 0.45);
+  background: rgba(95, 89, 79, 0.48);
 }

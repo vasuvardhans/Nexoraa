@@ -97,15 +97,15 @@ export function UserProfileModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-2xl rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] overflow-hidden my-auto max-h-[90vh] flex flex-col">
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-[#1E2B44] flex items-center justify-between">
-          <span className="font-display text-sm font-semibold text-slate-900 dark:text-[#F4F6FC]">
+      <div className="w-full max-w-2xl rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] overflow-hidden my-auto max-h-[90vh] flex flex-col">
+        <div className="px-6 py-4 border-b border-[#D8D0C4] dark:border-[#352F29] flex items-center justify-between">
+          <span className="font-display text-sm font-semibold text-[#171512] dark:text-[#F4EFE6]">
             Collaborator Profile
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-700 dark:hover:text-white p-1"
+            className="text-[#8E8579] hover:text-[#3F3A33] dark:hover:text-white p-1"
             aria-label="Close profile modal"
           >
             <X className="w-5 h-5" />
@@ -114,18 +114,18 @@ export function UserProfileModal({
 
         <div className="p-6 overflow-y-auto space-y-6">
           {loading || !profile ? (
-            <div className="h-48 animate-pulse bg-slate-100 dark:bg-[#182338] rounded-lg" />
+            <div className="h-48 animate-pulse bg-[#ECE7DE] dark:bg-[#231F1B] rounded-lg" />
           ) : (
             <>
               <div className="flex flex-col sm:flex-row sm:items-start gap-4">
                 <UserAvatar name={profile.full_name} avatarUrl={profile.profile.avatar_url} size="xl" />
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <h2 className="font-display text-xl font-bold text-slate-900 dark:text-[#F4F6FC]">
+                    <h2 className="font-display text-xl font-bold text-[#171512] dark:text-[#F4EFE6]">
                       {profile.full_name}
                     </h2>
                     {profile.is_verified && (
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] dark:text-[#35C9B5]">
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#2A6F5E] dark:text-[#5BA892]">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         <span>Verified Portfolio</span>
                       </span>
@@ -134,10 +134,10 @@ export function UserProfileModal({
                       <span className="text-xs text-amber-600 dark:text-amber-400">· Sample Demo Account</span>
                     )}
                   </div>
-                  <p className="text-sm text-slate-700 dark:text-[#F4F6FC]/90 mt-0.5">
+                  <p className="text-sm text-[#3F3A33] dark:text-[#F4EFE6]/90 mt-0.5">
                     {profile.profile.headline || profile.category}
                   </p>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-[#9AA8BD] mt-2">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#787066] dark:text-[#A69D90] mt-2">
                     {profile.profile.location && (
                       <>
                         <span className="inline-flex items-center gap-1">
@@ -166,28 +166,28 @@ export function UserProfileModal({
               </div>
 
               {profile.profile.bio && (
-                <p className="text-sm leading-relaxed text-slate-600 dark:text-[#9AA8BD]">
+                <p className="text-sm leading-relaxed text-[#5F594F] dark:text-[#A69D90]">
                   {profile.profile.bio}
                 </p>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-4 border-y border-slate-200 dark:border-[#1E2B44] text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-4 border-y border-[#D8D0C4] dark:border-[#352F29] text-xs">
                 <div>
-                  <h3 className="font-semibold text-slate-800 dark:text-[#F4F6FC] mb-2">Skills & Services</h3>
-                  <ul className="space-y-1.5 text-slate-600 dark:text-[#9AA8BD]">
+                  <h3 className="font-semibold text-[#26221E] dark:text-[#F4EFE6] mb-2">Skills & Services</h3>
+                  <ul className="space-y-1.5 text-[#5F594F] dark:text-[#A69D90]">
                     {profile.skills.map((s) => (
                       <li key={s.id} className="flex justify-between gap-2">
-                        <span className="text-slate-800 dark:text-[#F4F6FC]">{s.skill_name}</span>
+                        <span className="text-[#26221E] dark:text-[#F4EFE6]">{s.skill_name}</span>
                         <span className="font-mono tabular-nums">{s.proficiency} · {s.years_experience}y</span>
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-slate-800 dark:text-[#F4F6FC] mb-2">Looking For</h3>
-                  <ul className="space-y-1.5 text-slate-700 dark:text-[#F4F6FC]">
+                  <h3 className="font-semibold text-[#26221E] dark:text-[#F4EFE6] mb-2">Looking For</h3>
+                  <ul className="space-y-1.5 text-[#3F3A33] dark:text-[#F4EFE6]">
                     {profile.profile.looking_for.length === 0 ? (
-                      <li className="text-slate-500 dark:text-[#9AA8BD]">Open to project ideas</li>
+                      <li className="text-[#787066] dark:text-[#A69D90]">Open to project ideas</li>
                     ) : (
                       profile.profile.looking_for.map((item) => <li key={item}>{item}</li>)
                     )}
@@ -197,21 +197,21 @@ export function UserProfileModal({
 
               {profile.projects.length > 0 && (
                 <div>
-                  <h3 className="text-xs font-semibold text-slate-800 dark:text-[#F4F6FC] mb-2.5">
+                  <h3 className="text-xs font-semibold text-[#26221E] dark:text-[#F4EFE6] mb-2.5">
                     Portfolio Evidence
                   </h3>
                   <div className="space-y-3">
                     {profile.projects.map((p) => (
                       <div key={p.id} className="text-xs">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-slate-900 dark:text-[#F4F6FC]">{p.title}</span>
+                          <span className="font-semibold text-[#171512] dark:text-[#F4EFE6]">{p.title}</span>
                           <div className="flex items-center gap-3">
                             {p.project_url && (
                               <a
                                 href={p.project_url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-[#5B4CEB] dark:text-[#A78BFA] hover:underline"
+                                className="inline-flex items-center gap-1 text-[#C84B31] dark:text-[#E06348] hover:underline"
                               >
                                 <span>Live</span>
                                 <ExternalLink className="w-3 h-3" />
@@ -222,7 +222,7 @@ export function UserProfileModal({
                                 href={p.github_url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-[#0F766E] dark:text-[#35C9B5] hover:underline"
+                                className="inline-flex items-center gap-1 text-[#2A6F5E] dark:text-[#5BA892] hover:underline"
                               >
                                 <span>GitHub</span>
                                 <ExternalLink className="w-3 h-3" />
@@ -230,7 +230,7 @@ export function UserProfileModal({
                             )}
                           </div>
                         </div>
-                        <p className="text-slate-500 dark:text-[#9AA8BD] mt-0.5">{p.description}</p>
+                        <p className="text-[#787066] dark:text-[#A69D90] mt-0.5">{p.description}</p>
                       </div>
                     ))}
                   </div>
@@ -238,18 +238,18 @@ export function UserProfileModal({
               )}
 
               {profile.reviews.length > 0 && (
-                <div className="pt-4 border-t border-slate-200 dark:border-[#1E2B44]">
-                  <h3 className="text-xs font-semibold text-slate-800 dark:text-[#F4F6FC] mb-2.5">
+                <div className="pt-4 border-t border-[#D8D0C4] dark:border-[#352F29]">
+                  <h3 className="text-xs font-semibold text-[#26221E] dark:text-[#F4EFE6] mb-2.5">
                     Collaborator Reviews
                   </h3>
                   <div className="space-y-3">
                     {profile.reviews.map((rev) => (
                       <div key={rev.id} className="text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="font-medium text-slate-900 dark:text-[#F4F6FC]">{rev.reviewer_name}</span>
+                          <span className="font-medium text-[#171512] dark:text-[#F4EFE6]">{rev.reviewer_name}</span>
                           <span className="font-mono tabular-nums text-amber-500">{rev.rating}/5 ★</span>
                         </div>
-                        <p className="text-slate-600 dark:text-[#9AA8BD] mt-0.5">{rev.comment}</p>
+                        <p className="text-[#5F594F] dark:text-[#A69D90] mt-0.5">{rev.comment}</p>
                       </div>
                     ))}
                   </div>
@@ -259,13 +259,13 @@ export function UserProfileModal({
               {showReport && (
                 <form
                   onSubmit={handleReport}
-                  className="p-4 rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-200 dark:border-[#24324D] space-y-3"
+                  className="p-4 rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#D8D0C4] dark:border-[#3D362F] space-y-3"
                 >
-                  <p className="text-xs font-semibold text-slate-900 dark:text-[#F4F6FC]">Report User</p>
+                  <p className="text-xs font-semibold text-[#171512] dark:text-[#F4EFE6]">Report User</p>
                   <select
                     value={reportReason}
                     onChange={(e) => setReportReason(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-[#121A2B] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+                    className="w-full px-3 py-2 text-xs rounded-lg bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
                   >
                     <option value="Misleading portfolio information">Misleading portfolio information</option>
                     <option value="Unprofessional or abusive conduct">Unprofessional or abusive conduct</option>
@@ -277,13 +277,13 @@ export function UserProfileModal({
                     value={reportDetails}
                     onChange={(e) => setReportDetails(e.target.value)}
                     placeholder="Provide brief context for Trust & Safety review..."
-                    className="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-[#121A2B] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+                    className="w-full px-3 py-2 text-xs rounded-lg bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
                   />
                   <div className="flex justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => setShowReport(false)}
-                      className="px-3 py-1.5 text-xs rounded-md border border-slate-200 dark:border-[#24324D] text-slate-700 dark:text-[#F4F6FC]"
+                      className="px-3 py-1.5 text-xs rounded-md border border-[#D8D0C4] dark:border-[#3D362F] text-[#3F3A33] dark:text-[#F4EFE6]"
                     >
                       Cancel
                     </button>
@@ -301,12 +301,12 @@ export function UserProfileModal({
         </div>
 
         {profile && profile.id !== currentUserId && (
-          <div className="px-6 py-4 border-t border-slate-200 dark:border-[#1E2B44] flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-[#0E1528]">
+          <div className="px-6 py-4 border-t border-[#D8D0C4] dark:border-[#352F29] flex flex-wrap items-center justify-between gap-3 bg-[#F5F2EC] dark:bg-[#181512]">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setShowReport((v) => !v)}
-                className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-amber-500"
+                className="inline-flex items-center gap-1 text-xs text-[#787066] hover:text-amber-500"
               >
                 <Flag className="w-3.5 h-3.5" />
                 <span>Report</span>
@@ -314,7 +314,7 @@ export function UserProfileModal({
               <button
                 type="button"
                 onClick={handleBlock}
-                className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-rose-500"
+                className="inline-flex items-center gap-1 text-xs text-[#787066] hover:text-rose-500"
               >
                 <Ban className="w-3.5 h-3.5" />
                 <span>Block</span>
@@ -328,7 +328,7 @@ export function UserProfileModal({
                   onClose();
                   onMessage(profile.id);
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] bg-white dark:bg-[#121A2B] text-xs font-medium text-slate-800 dark:text-[#F4F6FC] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8D0C4] dark:border-[#3D362F] bg-[#FFFDF9] dark:bg-[#1C1916] text-xs font-medium text-[#26221E] dark:text-[#F4EFE6] whitespace-nowrap"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Message</span>
@@ -344,7 +344,7 @@ export function UserProfileModal({
                     needs: profile.profile.looking_for,
                   });
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#796BFF] hover:bg-[#6A5AEF] text-white text-xs font-medium whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C84B31] hover:bg-[#AE3D26] text-white text-xs font-medium whitespace-nowrap"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>Send Collaboration Request</span>
@@ -429,19 +429,19 @@ export function CollabRequestModal({
     >
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-lg rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-6 space-y-4"
+        className="w-full max-w-lg rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] p-6 space-y-4"
       >
-        <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E2B44]">
-          <h3 className="font-display text-base font-bold text-slate-900 dark:text-[#F4F6FC]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#D8D0C4] dark:border-[#352F29]">
+          <h3 className="font-display text-base font-bold text-[#171512] dark:text-[#F4EFE6]">
             Send Collaboration Request to {target.name}
           </h3>
-          <button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-600 p-1">
+          <button type="button" onClick={onClose} className="text-[#8E8579] hover:text-[#5F594F] p-1">
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-700 dark:text-[#9AA8BD] mb-1">
+          <label className="block text-xs font-medium text-[#3F3A33] dark:text-[#A69D90] mb-1">
             Proposal Title
           </label>
           <input
@@ -449,37 +449,37 @@ export function CollabRequestModal({
             required
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+            className="w-full px-3 py-2 text-sm rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#9AA8BD] mb-1">
+            <label className="block text-xs font-medium text-[#3F3A33] dark:text-[#A69D90] mb-1">
               What you can contribute
             </label>
             <input
               type="text"
               value={proposedOffer}
               onChange={(e) => setProposedOffer(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+              className="w-full px-3 py-2 text-xs rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#9AA8BD] mb-1">
+            <label className="block text-xs font-medium text-[#3F3A33] dark:text-[#A69D90] mb-1">
               What you hope to receive
             </label>
             <input
               type="text"
               value={proposedNeed}
               onChange={(e) => setProposedNeed(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+              className="w-full px-3 py-2 text-xs rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-700 dark:text-[#9AA8BD] mb-1">
+          <label className="block text-xs font-medium text-[#3F3A33] dark:text-[#A69D90] mb-1">
             Personal Message
           </label>
           <textarea
@@ -487,7 +487,7 @@ export function CollabRequestModal({
             required
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+            className="w-full px-3 py-2 text-sm rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
           />
         </div>
 
@@ -495,14 +495,14 @@ export function CollabRequestModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg border border-slate-200 dark:border-[#24324D] text-xs font-medium text-slate-700 dark:text-[#F4F6FC]"
+            className="px-4 py-2 rounded-lg border border-[#D8D0C4] dark:border-[#3D362F] text-xs font-medium text-[#3F3A33] dark:text-[#F4EFE6]"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="px-4 py-2 rounded-lg bg-[#796BFF] hover:bg-[#6A5AEF] text-white text-xs font-medium disabled:opacity-60"
+            className="px-4 py-2 rounded-lg bg-[#C84B31] hover:bg-[#AE3D26] text-white text-xs font-medium disabled:opacity-60"
           >
             {submitting ? 'Sending...' : 'Send Request'}
           </button>
@@ -626,31 +626,31 @@ export function SettingsView({
 
   return (
     <div className="space-y-9 max-w-4xl">
-      <div className="pb-7 border-b border-slate-200 dark:border-[#1E2B44]">
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#F4F6FC]">
+      <div className="pb-7 border-b border-[#D8D0C4] dark:border-[#352F29]">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#171512] dark:text-[#F4EFE6]">
           Settings & Safety
         </h1>
-        <p className="text-sm text-slate-600 dark:text-[#9AA8BD] mt-1.5 leading-relaxed">
+        <p className="text-sm text-[#5F594F] dark:text-[#A69D90] mt-1.5 leading-relaxed">
           Update your profile details, switch light or dark mode, change your password, and manage blocked accounts.
         </p>
       </div>
 
       {/* Appearance */}
-      <section className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-7 flex items-center justify-between gap-4">
+      <section className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] p-7 flex items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F4F6FC]">
+          <h2 className="font-display text-sm font-semibold text-[#171512] dark:text-[#F4EFE6]">
             Appearance
           </h2>
-          <p className="text-xs text-slate-500 dark:text-[#9AA8BD] mt-1">
+          <p className="text-xs text-[#787066] dark:text-[#A69D90] mt-1">
             Switch between the light theme and dark theme whenever you like.
           </p>
         </div>
         <button
           type="button"
           onClick={onToggleTheme}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 dark:border-[#24324D] bg-slate-50 dark:bg-[#182338] text-xs font-medium text-slate-900 dark:text-[#F4F6FC] hover:border-[#796BFF] transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#D8D0C4] dark:border-[#3D362F] bg-[#F5F2EC] dark:bg-[#231F1B] text-xs font-medium text-[#171512] dark:text-[#F4EFE6] hover:border-[#C84B31] transition-colors whitespace-nowrap"
         >
-          {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-[#5B4CEB]" />}
+          {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-[#C84B31]" />}
           <span>{theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}</span>
         </button>
       </section>
@@ -658,59 +658,59 @@ export function SettingsView({
       {/* Profile Editor */}
       <form
         onSubmit={handleSaveProfile}
-        className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-7 space-y-5"
+        className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] p-7 space-y-5"
       >
-        <h2 className="font-display text-base font-semibold text-slate-900 dark:text-[#F4F6FC]">
+        <h2 className="font-display text-base font-semibold text-[#171512] dark:text-[#F4EFE6]">
           Profile Details
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#9AA8BD] mb-1">Full Name</label>
+            <label className="block text-xs font-medium text-[#3F3A33] dark:text-[#A69D90] mb-1">Full Name</label>
             <input
               type="text"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+              className="w-full px-3 py-2 text-sm rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#9AA8BD] mb-1">Location</label>
+            <label className="block text-xs font-medium text-[#3F3A33] dark:text-[#A69D90] mb-1">Location</label>
             <input
               type="text"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+              className="w-full px-3 py-2 text-sm rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#9AA8BD] mb-1">Headline</label>
+            <label className="block text-xs font-medium text-[#3F3A33] dark:text-[#A69D90] mb-1">Headline</label>
             <input
               type="text"
               value={headline}
               onChange={(e) => setHeadline(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+              className="w-full px-3 py-2 text-sm rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#9AA8BD] mb-1">
+            <label className="block text-xs font-medium text-[#3F3A33] dark:text-[#A69D90] mb-1">
               Education / Profession
             </label>
             <input
               type="text"
               value={profession}
               onChange={(e) => setProfession(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+              className="w-full px-3 py-2 text-sm rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#9AA8BD] mb-1">
+            <label className="block text-xs font-medium text-[#3F3A33] dark:text-[#A69D90] mb-1">
               Experience Level
             </label>
             <select
               value={experienceLevel}
               onChange={(e) => setExperienceLevel(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+              className="w-full px-3 py-2 text-sm rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
             >
               <option value="Beginner">Beginner</option>
               <option value="Intermediate">Intermediate</option>
@@ -719,13 +719,13 @@ export function SettingsView({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#9AA8BD] mb-1">
+            <label className="block text-xs font-medium text-[#3F3A33] dark:text-[#A69D90] mb-1">
               Preferred Collaboration
             </label>
             <select
               value={preferredCollab}
               onChange={(e) => setPreferredCollab(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+              className="w-full px-3 py-2 text-sm rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
             >
               <option value="Skill Exchange">Skill Exchange</option>
               <option value="Project Collaboration">Project Collaboration</option>
@@ -737,12 +737,12 @@ export function SettingsView({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-700 dark:text-[#9AA8BD] mb-1">Biography</label>
+          <label className="block text-xs font-medium text-[#3F3A33] dark:text-[#A69D90] mb-1">Biography</label>
           <textarea
             rows={3}
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+            className="w-full px-3 py-2 text-sm rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
           />
         </div>
 
@@ -750,7 +750,7 @@ export function SettingsView({
           <button
             type="submit"
             disabled={savingProfile}
-            className="px-4 py-2 rounded-lg bg-[#796BFF] hover:bg-[#6A5AEF] text-white text-xs font-medium"
+            className="px-4 py-2 rounded-lg bg-[#C84B31] hover:bg-[#AE3D26] text-white text-xs font-medium"
           >
             {savingProfile ? 'Saving...' : 'Save Profile Changes'}
           </button>
@@ -759,12 +759,12 @@ export function SettingsView({
 
       {/* Verification Status & Security */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <section className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-6">
+        <section className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] p-6">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F4F6FC]">
+            <h2 className="font-display text-sm font-semibold text-[#171512] dark:text-[#F4EFE6]">
               Portfolio Verification
             </h2>
-            <span className={`text-xs font-medium ${user.is_verified ? 'text-[#35C9B5]' : 'text-amber-500'}`}>
+            <span className={`text-xs font-medium ${user.is_verified ? 'text-[#5BA892]' : 'text-amber-500'}`}>
               {user.is_verified ? 'Verified' : 'Unverified'}
             </span>
           </div>
@@ -772,11 +772,11 @@ export function SettingsView({
             {(user.verification_criteria ?? []).map((c) => (
               <div key={c.label} className="flex items-start gap-2 text-xs">
                 {c.met ? (
-                  <CheckCircle2 className="w-4 h-4 text-[#35C9B5] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#5BA892] shrink-0 mt-0.5" />
                 ) : (
-                  <Circle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                  <Circle className="w-4 h-4 text-[#8E8579] shrink-0 mt-0.5" />
                 )}
-                <span className="text-slate-600 dark:text-[#9AA8BD]">{c.label}</span>
+                <span className="text-[#5F594F] dark:text-[#A69D90]">{c.label}</span>
               </div>
             ))}
           </div>
@@ -784,16 +784,16 @@ export function SettingsView({
 
         <form
           onSubmit={handleUpdatePassword}
-          className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-6 space-y-3"
+          className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] p-6 space-y-3"
         >
           <div className="flex items-center gap-2">
-            <Lock className="w-4 h-4 text-[#796BFF]" />
-            <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F4F6FC]">
+            <Lock className="w-4 h-4 text-[#C84B31]" />
+            <h2 className="font-display text-sm font-semibold text-[#171512] dark:text-[#F4EFE6]">
               Account Password
             </h2>
           </div>
           {user.is_demo ? (
-            <p className="text-xs text-slate-500 dark:text-[#9AA8BD] leading-relaxed">
+            <p className="text-xs text-[#787066] dark:text-[#A69D90] leading-relaxed">
               You are exploring a Sample Demo Account. Sign out and create a personal account to configure custom password credentials.
             </p>
           ) : (
@@ -804,7 +804,7 @@ export function SettingsView({
                 value={currPass}
                 onChange={(e) => setCurrPass(e.target.value)}
                 placeholder="Current password"
-                className="w-full px-3 py-2 text-xs rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+                className="w-full px-3 py-2 text-xs rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
               />
               <input
                 type="password"
@@ -812,12 +812,12 @@ export function SettingsView({
                 value={newPass}
                 onChange={(e) => setNewPass(e.target.value)}
                 placeholder="New password (min 8 chars + number)"
-                className="w-full px-3 py-2 text-xs rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC]"
+                className="w-full px-3 py-2 text-xs rounded-lg bg-[#F5F2EC] dark:bg-[#13110F] border border-[#C9BFB0] dark:border-[#3D362F] text-[#171512] dark:text-[#F4EFE6]"
               />
               <button
                 type="submit"
                 disabled={savingPass}
-                className="px-4 py-2 rounded-lg bg-[#796BFF] text-white text-xs font-medium"
+                className="px-4 py-2 rounded-lg bg-[#C84B31] text-white text-xs font-medium"
               >
                 {savingPass ? 'Updating...' : 'Update Password'}
               </button>
@@ -828,24 +828,24 @@ export function SettingsView({
 
       {/* Blocked Users & Safety Reports */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <section className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-6">
-          <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F4F6FC] mb-3">
+        <section className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] p-6">
+          <h2 className="font-display text-sm font-semibold text-[#171512] dark:text-[#F4EFE6] mb-3">
             Blocked Accounts ({blockedUsers.length})
           </h2>
           {blockedUsers.length === 0 ? (
-            <p className="text-xs text-slate-500 dark:text-[#9AA8BD]">No blocked users.</p>
+            <p className="text-xs text-[#787066] dark:text-[#A69D90]">No blocked users.</p>
           ) : (
-            <div className="divide-y divide-slate-200 dark:divide-[#1E2B44]">
+            <div className="divide-y divide-[#E4DDD2] dark:divide-[#352F29]">
               {blockedUsers.map((b) => (
                 <div key={b.user_id} className="py-2.5 flex items-center justify-between gap-2 text-xs">
                   <div>
-                    <p className="font-medium text-slate-900 dark:text-[#F4F6FC]">{b.full_name}</p>
-                    <p className="text-slate-500 dark:text-[#9AA8BD]">{b.headline}</p>
+                    <p className="font-medium text-[#171512] dark:text-[#F4EFE6]">{b.full_name}</p>
+                    <p className="text-[#787066] dark:text-[#A69D90]">{b.headline}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleUnblock(b.user_id)}
-                    className="text-[#5B4CEB] dark:text-[#A78BFA] hover:underline font-medium"
+                    className="text-[#C84B31] dark:text-[#E06348] hover:underline font-medium"
                   >
                     Unblock
                   </button>
@@ -855,21 +855,21 @@ export function SettingsView({
           )}
         </section>
 
-        <section className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-6">
-          <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F4F6FC] mb-3">
+        <section className="rounded-sm bg-[#FFFDF9] dark:bg-[#1C1916] border border-[#D8D0C4] dark:border-[#3D362F] p-6">
+          <h2 className="font-display text-sm font-semibold text-[#171512] dark:text-[#F4EFE6] mb-3">
             Submitted Safety Reports ({reports.length})
           </h2>
           {reports.length === 0 ? (
-            <p className="text-xs text-slate-500 dark:text-[#9AA8BD]">No safety reports filed.</p>
+            <p className="text-xs text-[#787066] dark:text-[#A69D90]">No safety reports filed.</p>
           ) : (
-            <div className="divide-y divide-slate-200 dark:divide-[#1E2B44]">
+            <div className="divide-y divide-[#E4DDD2] dark:divide-[#352F29]">
               {reports.map((r) => (
                 <div key={r.id} className="py-2.5 text-xs">
                   <div className="flex justify-between">
-                    <span className="font-medium text-slate-900 dark:text-[#F4F6FC]">{r.reported_name}</span>
+                    <span className="font-medium text-[#171512] dark:text-[#F4EFE6]">{r.reported_name}</span>
                     <span className="text-amber-500 capitalize">{r.status}</span>
                   </div>
-                  <p className="text-slate-500 dark:text-[#9AA8BD] mt-0.5">{r.reason}</p>
+                  <p className="text-[#787066] dark:text-[#A69D90] mt-0.5">{r.reason}</p>
                 </div>
               ))}
             </div>
