@@ -127,9 +127,9 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
   };
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F7F8FC] dark:bg-[#0B1020] text-slate-900 dark:text-[#F4F6FC]">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F6F7F5] dark:bg-[#0A1214] text-[#0F1F1C] dark:text-[#F1F5F4]">
       {/* Left Narrative & Illustration Panel */}
-      <section className="lg:w-[52%] xl:w-[55%] relative flex flex-col justify-between p-8 sm:p-12 lg:p-16 bg-white dark:bg-[#0E1528] border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-[#1E2B44]">
+      <section className="lg:w-[52%] xl:w-[55%] relative flex flex-col justify-between p-8 sm:p-12 lg:p-16 bg-white dark:bg-[#0F1A1D] border-b lg:border-b-0 lg:border-r border-[#E2E8E4] dark:border-[#1F353B]">
         <div className="flex items-center justify-between gap-4">
           <NexoraLogo />
           <div className="flex items-center gap-2.5 shrink-0">
@@ -137,7 +137,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
               <button
                 type="button"
                 onClick={onOpenReadMe}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-[#24324D] text-slate-700 dark:text-[#F4F6FC] hover:border-[#5B4CEB] hover:text-[#5B4CEB] dark:hover:text-[#35C9B5] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-[#DCE5E0] dark:border-[#243E45] text-[#1E3330] dark:text-[#E6F1EF] hover:border-[#0F766E] hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors whitespace-nowrap shrink-0"
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>Read Me</span>
@@ -146,7 +146,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
             <button
               type="button"
               onClick={onToggleTheme}
-              className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-[#24324D] text-slate-600 dark:text-[#9AA8BD] hover:text-slate-900 dark:hover:text-[#F4F6FC] hover:bg-slate-50 dark:hover:bg-[#182338] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg border border-[#DCE5E0] dark:border-[#243E45] text-[#4A625D] dark:text-[#8FB0AA] hover:text-[#0F1F1C] dark:hover:text-[#F1F5F4] hover:bg-[#F1F5F2] dark:hover:bg-[#172A30] transition-colors whitespace-nowrap shrink-0"
               aria-label="Toggle color theme"
             >
               {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
@@ -156,44 +156,44 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
         </div>
 
         <div className="my-10 lg:my-8 max-w-xl">
-          <p className="text-xs font-semibold tracking-wide text-[#5B4CEB] dark:text-[#A78BFA] mb-3.5">
+          <p className="text-xs font-semibold tracking-wider uppercase text-[#0F766E] dark:text-[#2DD4BF] mb-3.5">
             Skill Sharing & Project Collaboration
           </p>
-          <h1 className="font-display text-3xl sm:text-4xl xl:text-[2.75rem] font-bold tracking-tight leading-[1.14] text-slate-900 dark:text-[#F4F6FC] mb-5">
+          <h1 className="font-display text-3xl sm:text-4xl xl:text-[2.75rem] font-bold tracking-tight leading-[1.14] text-[#0F1F1C] dark:text-[#F1F5F4] mb-5">
             Beyond Networking. Into Opportunity.
           </h1>
-          <p className="text-[15px] sm:text-base leading-relaxed text-slate-600 dark:text-[#9AA8BD] mb-9">
+          <p className="text-[15px] sm:text-base leading-relaxed text-[#4A625D] dark:text-[#98B3AE] mb-9">
             Find people with the skills your project needs, share what you know best, and team up on real work
             without cold outreach.
           </p>
 
           {/* Editorial Network Illustration */}
-          <div className="relative overflow-hidden rounded-xl border border-slate-200 dark:border-[#24324D] bg-[#0B1020] aspect-[4/3] max-h-[340px] w-full">
+          <div className="relative overflow-hidden rounded-2xl border border-[#DCE5E0] dark:border-[#243E45] bg-[#0A1214] aspect-[4/3] max-h-[340px] w-full shadow-sm">
             <img
               src="/src/assets/images/nexora_auth_network_1797044177573.jpg"
               alt="People collaborating across complementary skills and shared projects"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/85 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#F4F6FC]/90">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0A1214]/90 via-[#0F2A2E]/20 to-transparent pointer-events-none" />
+            <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#F1F5F4]/90">
               <span>Project Skill Check · Rated Collaborators · 3+ Person Skill Swaps</span>
-              <span className="font-mono tabular-nums text-[#35C9B5]">7 sample profiles ready</span>
+              <span className="font-mono tabular-nums text-[#2DD4BF]">7 sample profiles ready</span>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-200 dark:border-[#1E2B44] text-xs text-slate-500 dark:text-[#9AA8BD]">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#E2E8E4] dark:border-[#1F353B] text-xs text-[#59706B] dark:text-[#8FB0AA]">
           <span>Share what you do well · Find the skills you are missing</span>
           <span>Verified portfolios · Direct chat · Group agreements</span>
         </div>
       </section>
 
       {/* Right Authentication Card Panel */}
-      <section className="flex-1 flex flex-col justify-center items-center p-6 sm:p-10 lg:p-14">
+      <section className="flex-1 flex flex-col justify-center items-center p-6 sm:p-10 lg:p-14 bg-gradient-to-br from-[#F2F6F3] via-[#F6F7F5] to-[#ECF3EF] dark:from-[#0A1214] dark:via-[#0D171A] dark:to-[#102124]">
         <div className="w-full max-w-[440px]">
           {/* Mode Switcher */}
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-[#121A2B] border border-slate-200 dark:border-[#1E2B44] mb-6">
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-[#E4ECE7] dark:bg-[#122126] border border-[#D4E0DA] dark:border-[#1F353B] mb-6">
             <button
               type="button"
               onClick={() => {
@@ -201,10 +201,10 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                 setErrorMsg(null);
                 setInfoMsg(null);
               }}
-              className={`flex-1 py-2 px-3 text-sm font-medium rounded-md transition-colors whitespace-nowrap ${
+              className={`flex-1 py-2 px-3 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
                 mode === 'signin'
-                  ? 'bg-white dark:bg-[#182338] text-slate-900 dark:text-[#F4F6FC] shadow-sm'
-                  : 'text-slate-600 dark:text-[#9AA8BD] hover:text-slate-900 dark:hover:text-[#F4F6FC]'
+                  ? 'bg-white dark:bg-[#1A3138] text-[#0F1F1C] dark:text-[#F1F5F4] shadow-sm'
+                  : 'text-[#4A625D] dark:text-[#8FB0AA] hover:text-[#0F1F1C] dark:hover:text-[#F1F5F4]'
               }`}
             >
               Sign In
@@ -216,26 +216,79 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                 setErrorMsg(null);
                 setInfoMsg(null);
               }}
-              className={`flex-1 py-2 px-3 text-sm font-medium rounded-md transition-colors whitespace-nowrap ${
+              className={`flex-1 py-2 px-3 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
                 mode === 'signup'
-                  ? 'bg-white dark:bg-[#182338] text-slate-900 dark:text-[#F4F6FC] shadow-sm'
-                  : 'text-slate-600 dark:text-[#9AA8BD] hover:text-slate-900 dark:hover:text-[#F4F6FC]'
+                  ? 'bg-white dark:bg-[#1A3138] text-[#0F1F1C] dark:text-[#F1F5F4] shadow-sm'
+                  : 'text-[#4A625D] dark:text-[#8FB0AA] hover:text-[#0F1F1C] dark:hover:text-[#F1F5F4]'
               }`}
             >
               Create Account
             </button>
           </div>
 
-          <div className="rounded-xl bg-white dark:bg-[#121A2B] border border-slate-200 dark:border-[#24324D] p-7 sm:p-9">
-            <div className="mb-7">
-              <h2 className="font-display text-xl font-bold text-slate-900 dark:text-[#F4F6FC]">
+          <div className="rounded-2xl bg-white dark:bg-[#122126] border border-[#DCE5E0] dark:border-[#1F353B] p-7 sm:p-9 shadow-sm">
+            {/* Compact Collaboration Illustration */}
+            <div className="mb-5 rounded-xl bg-gradient-to-r from-teal-50 via-emerald-50 to-amber-50/70 dark:from-[#162C31] dark:via-[#14292C] dark:to-[#24231A] border border-teal-200/70 dark:border-[#244149] p-3 flex items-center gap-3.5">
+              <svg
+                viewBox="0 0 96 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-20 h-14 shrink-0"
+                aria-hidden="true"
+              >
+                <rect x="2" y="2" width="92" height="60" rx="10" className="fill-white/80 dark:fill-[#0E1D21]" />
+                <path
+                  d="M24 38C36 20 60 20 72 38"
+                  stroke="#14B8A6"
+                  strokeWidth="2"
+                  strokeDasharray="4 3"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M28 42H68"
+                  stroke="#F59E0B"
+                  strokeWidth="1.6"
+                  strokeOpacity="0.6"
+                  strokeLinecap="round"
+                />
+                <circle cx="24" cy="40" r="9" className="fill-teal-500/20 stroke-[#0F766E] dark:stroke-[#2DD4BF]" strokeWidth="1.8" />
+                <circle cx="24" cy="37.5" r="3" fill="#0F766E" />
+                <path d="M19 45C20 42 28 42 29 45" stroke="#0F766E" strokeWidth="1.6" strokeLinecap="round" />
+
+                <circle cx="48" cy="22" r="10" className="fill-amber-400/25 stroke-[#D97706] dark:stroke-[#FBBF24]" strokeWidth="1.8" />
+                <circle cx="48" cy="19.5" r="3.2" fill="#D97706" />
+                <path d="M42.5 27.5C43.7 24.5 52.3 24.5 53.5 27.5" stroke="#D97706" strokeWidth="1.6" strokeLinecap="round" />
+
+                <circle cx="72" cy="40" r="9" className="fill-emerald-500/20 stroke-[#059669] dark:stroke-[#34D399]" strokeWidth="1.8" />
+                <circle cx="72" cy="37.5" r="3" fill="#059669" />
+                <path d="M67 45C68 42 76 42 77 45" stroke="#059669" strokeWidth="1.6" strokeLinecap="round" />
+
+                <circle cx="15" cy="16" r="2" fill="#14B8A6" fillOpacity="0.65" />
+                <circle cx="81" cy="18" r="2.2" fill="#F59E0B" fillOpacity="0.7" />
+              </svg>
+              <div className="min-w-0">
+                <p className="font-display text-xs font-semibold tracking-wide text-[#0F766E] dark:text-[#2DD4BF]">
+                  {mode === 'signin'
+                    ? 'Your network is active'
+                    : mode === 'signup'
+                      ? 'Build together faster'
+                      : 'Account recovery'}
+                </p>
+                <p className="text-[11px] leading-snug text-[#4A625D] dark:text-[#98B3AE] mt-0.5">
+                  Match skills, launch ideas, and swap expertise with verified builders.
+                </p>
+              </div>
+            </div>
+
+            <div className="mb-6">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F1F1C] dark:text-[#F1F5F4]">
                 {mode === 'signin'
                   ? 'Welcome back'
                   : mode === 'signup'
                     ? 'Create your account'
                     : 'Reset your password'}
               </h2>
-              <p className="text-sm text-slate-600 dark:text-[#9AA8BD] mt-1.5 leading-relaxed">
+              <p className="font-display text-sm font-medium text-[#4A625D] dark:text-[#98B3AE] mt-1.5 leading-relaxed">
                 {mode === 'signin'
                   ? 'Sign in to check your portfolio, messages, and skill matches.'
                   : mode === 'signup'
@@ -268,7 +321,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@domain.com"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#796BFF]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0A1214] border border-[#CFDAD4] dark:border-[#243E45] text-[#0F1F1C] dark:text-[#F1F5F4] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]"
                   />
                 </div>
 
@@ -284,7 +337,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                         setErrorMsg(null);
                         setInfoMsg(null);
                       }}
-                      className="text-xs text-[#5B4CEB] dark:text-[#A78BFA] hover:underline"
+                      className="text-xs text-[#0F766E] dark:text-[#2DD4BF] hover:underline"
                     >
                       Forgot password?
                     </button>
@@ -297,7 +350,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter your password"
-                      className="w-full px-3.5 py-2.5 pr-10 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#796BFF]"
+                      className="w-full px-3.5 py-2.5 pr-10 text-sm rounded-lg bg-slate-50 dark:bg-[#0A1214] border border-[#CFDAD4] dark:border-[#243E45] text-[#0F1F1C] dark:text-[#F1F5F4] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]"
                     />
                     <button
                       type="button"
@@ -315,7 +368,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="rounded border-slate-300 dark:border-[#24324D] accent-[#796BFF]"
+                    className="rounded border-slate-300 dark:border-[#243E45] accent-[#0F766E]"
                   />
                   <span>Remember me on this session</span>
                 </label>
@@ -323,7 +376,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#796BFF] hover:bg-[#6A5AEF] text-white text-sm font-medium transition-colors disabled:opacity-60 whitespace-nowrap"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#0F766E] hover:bg-[#0D655E] dark:bg-[#14B8A6] dark:hover:bg-[#0D9488] text-white dark:text-[#071A19] text-sm font-semibold transition-colors disabled:opacity-60 whitespace-nowrap"
                 >
                   <span>{loading ? 'Signing in...' : 'Sign In'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -344,7 +397,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Alex Rivera"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC] focus:outline-none focus:border-[#796BFF]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0A1214] border border-[#CFDAD4] dark:border-[#243E45] text-[#0F1F1C] dark:text-[#F1F5F4] focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]"
                   />
                 </div>
 
@@ -359,7 +412,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="alex@studio.io"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC] focus:outline-none focus:border-[#796BFF]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0A1214] border border-[#CFDAD4] dark:border-[#243E45] text-[#0F1F1C] dark:text-[#F1F5F4] focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]"
                   />
                 </div>
 
@@ -371,7 +424,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                     id="signup-cat"
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC] focus:outline-none focus:border-[#796BFF]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0A1214] border border-[#CFDAD4] dark:border-[#243E45] text-[#0F1F1C] dark:text-[#F1F5F4] focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]"
                   >
                     {USER_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -393,7 +446,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Min 8 chars + number"
-                      className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC] focus:outline-none focus:border-[#796BFF]"
+                      className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0A1214] border border-[#CFDAD4] dark:border-[#243E45] text-[#0F1F1C] dark:text-[#F1F5F4] focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]"
                     />
                   </div>
                   <div>
@@ -407,7 +460,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter password"
-                      className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC] focus:outline-none focus:border-[#796BFF]"
+                      className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0A1214] border border-[#CFDAD4] dark:border-[#243E45] text-[#0F1F1C] dark:text-[#F1F5F4] focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]"
                     />
                   </div>
                 </div>
@@ -417,7 +470,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                     type="checkbox"
                     checked={agreedTerms}
                     onChange={(e) => setAgreedTerms(e.target.checked)}
-                    className="mt-0.5 rounded border-slate-300 dark:border-[#24324D] accent-[#796BFF]"
+                    className="mt-0.5 rounded border-slate-300 dark:border-[#243E45] accent-[#0F766E]"
                   />
                   <span>I agree to NEXORA’s collaboration guidelines, fair-exchange principles, and privacy terms.</span>
                 </label>
@@ -425,7 +478,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#796BFF] hover:bg-[#6A5AEF] text-white text-sm font-medium transition-colors disabled:opacity-60 whitespace-nowrap"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#0F766E] hover:bg-[#0D655E] dark:bg-[#14B8A6] dark:hover:bg-[#0D9488] text-white dark:text-[#071A19] text-sm font-semibold transition-colors disabled:opacity-60 whitespace-nowrap"
                 >
                   <span>{loading ? 'Creating Account...' : 'Create Account'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -446,13 +499,13 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@domain.com"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0B1020] border border-slate-300 dark:border-[#24324D] text-slate-900 dark:text-[#F4F6FC] focus:outline-none focus:border-[#796BFF]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-slate-50 dark:bg-[#0A1214] border border-[#CFDAD4] dark:border-[#243E45] text-[#0F1F1C] dark:text-[#F1F5F4] focus:outline-none focus:border-[#0F766E] dark:focus:border-[#2DD4BF]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 px-4 rounded-lg bg-[#796BFF] hover:bg-[#6A5AEF] text-white text-sm font-medium transition-colors disabled:opacity-60"
+                  className="w-full py-2.5 px-4 rounded-lg bg-[#0F766E] hover:bg-[#0D655E] dark:bg-[#14B8A6] dark:hover:bg-[#0D9488] text-white dark:text-[#071A19] text-sm font-semibold transition-colors disabled:opacity-60"
                 >
                   {loading ? 'Submitting...' : 'Send Recovery Instructions'}
                 </button>
@@ -471,13 +524,13 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
             )}
 
             {/* Quick Demo Sign-In */}
-            <div className="mt-7 pt-6 border-t border-slate-200 dark:border-[#24324D]">
+            <div className="mt-7 pt-6 border-t border-[#E2E8E4] dark:border-[#1F353B]">
               <div className="flex items-center justify-between gap-2 mb-3.5">
                 <div>
-                  <p className="text-xs font-semibold text-slate-800 dark:text-[#F4F6FC]">
+                  <p className="text-xs font-semibold text-[#0F1F1C] dark:text-[#F1F5F4]">
                     Try a sample account
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-[#9AA8BD] mt-0.5">
+                  <p className="text-[11px] text-[#59706B] dark:text-[#8FB0AA] mt-0.5">
                     Jump right in with pre-filled portfolios and active skill swaps
                   </p>
                 </div>
@@ -485,7 +538,7 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                   <button
                     type="button"
                     onClick={() => setShowDemoDrawer((v) => !v)}
-                    className="text-xs font-medium text-[#5B4CEB] dark:text-[#35C9B5] hover:underline whitespace-nowrap shrink-0"
+                    className="text-xs font-medium text-[#0F766E] dark:text-[#2DD4BF] hover:underline whitespace-nowrap shrink-0"
                   >
                     {showDemoDrawer ? 'Hide list' : `See all ${demoAccounts.length}`}
                   </button>
@@ -497,18 +550,18 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                   type="button"
                   disabled={demoLoadingEmail !== null}
                   onClick={() => handleDemoEnter('maya@demo.nexora.ai')}
-                  className="flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-lg border border-slate-200 dark:border-[#24324D] bg-slate-50 dark:bg-[#182338] hover:border-[#796BFF] text-left transition-colors"
+                  className="flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-lg border border-[#DCE5E0] dark:border-[#243E45] bg-[#F6F8F7] dark:bg-[#172A30] hover:border-[#0F766E] dark:hover:border-[#2DD4BF] text-left transition-colors"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-900 dark:text-[#F4F6FC] truncate">
+                    <p className="text-xs font-semibold text-[#0F1F1C] dark:text-[#F1F5F4] truncate">
                       Maya Lin
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-[#9AA8BD] truncate mt-0.5">
+                    <p className="text-[11px] text-[#59706B] dark:text-[#8FB0AA] truncate mt-0.5">
                       Python · 3-person swap
                     </p>
                   </div>
                   <RefreshCw
-                    className={`w-3.5 h-3.5 text-[#5B4CEB] dark:text-[#796BFF] shrink-0 ${
+                    className={`w-3.5 h-3.5 text-[#0F766E] dark:text-[#2DD4BF] shrink-0 ${
                       demoLoadingEmail === 'maya@demo.nexora.ai' ? 'animate-spin' : ''
                     }`}
                   />
@@ -518,18 +571,18 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
                   type="button"
                   disabled={demoLoadingEmail !== null}
                   onClick={() => handleDemoEnter('arjun@demo.nexora.ai')}
-                  className="flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-lg border border-slate-200 dark:border-[#24324D] bg-slate-50 dark:bg-[#182338] hover:border-[#35C9B5] text-left transition-colors"
+                  className="flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-lg border border-[#DCE5E0] dark:border-[#243E45] bg-[#F6F8F7] dark:bg-[#172A30] hover:border-[#D97706] dark:hover:border-[#FBBF24] text-left transition-colors"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-900 dark:text-[#F4F6FC] truncate">
+                    <p className="text-xs font-semibold text-[#0F1F1C] dark:text-[#F1F5F4] truncate">
                       Arjun Patel
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-[#9AA8BD] truncate mt-0.5">
+                    <p className="text-[11px] text-[#59706B] dark:text-[#8FB0AA] truncate mt-0.5">
                       SQL · 4-person swap
                     </p>
                   </div>
                   <Users
-                    className={`w-3.5 h-3.5 text-[#0D9488] dark:text-[#35C9B5] shrink-0 ${
+                    className={`w-3.5 h-3.5 text-[#D97706] dark:text-[#FBBF24] shrink-0 ${
                       demoLoadingEmail === 'arjun@demo.nexora.ai' ? 'animate-spin' : ''
                     }`}
                   />
@@ -537,26 +590,26 @@ export function AuthPage({ theme, onToggleTheme, onOpenReadMe, onAuthenticated, 
               </div>
 
               {showDemoDrawer && demoAccounts.length > 0 && (
-                <div className="mt-3 max-h-56 overflow-y-auto divide-y divide-slate-200 dark:divide-[#24324D] rounded-lg border border-slate-200 dark:border-[#24324D] bg-slate-50 dark:bg-[#0B1020]">
+                <div className="mt-3 max-h-56 overflow-y-auto divide-y divide-[#E2E8E4] dark:divide-[#1F353B] rounded-lg border border-[#DCE5E0] dark:border-[#243E45] bg-[#F6F8F7] dark:bg-[#0A1214]">
                   {demoAccounts.map((acc) => (
                     <button
                       key={acc.id}
                       type="button"
                       disabled={demoLoadingEmail !== null}
                       onClick={() => handleDemoEnter(acc.email)}
-                      className="w-full flex items-center gap-3 px-3 py-2.5 text-left hover:bg-slate-100 dark:hover:bg-[#182338] transition-colors"
+                      className="w-full flex items-center gap-3 px-3 py-2.5 text-left hover:bg-[#EAF0EC] dark:hover:bg-[#172A30] transition-colors"
                     >
                       <UserAvatar name={acc.full_name} size="sm" />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-slate-900 dark:text-[#F4F6FC] truncate">
+                          <span className="text-xs font-semibold text-[#0F1F1C] dark:text-[#F1F5F4] truncate">
                             {acc.full_name}
                           </span>
-                          <span className="text-[11px] text-[#5B4CEB] dark:text-[#A78BFA] whitespace-nowrap">
+                          <span className="text-[11px] text-[#0F766E] dark:text-[#2DD4BF] whitespace-nowrap">
                             {acc.cycle_group}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-[#9AA8BD] truncate">
+                        <p className="text-[11px] text-[#59706B] dark:text-[#8FB0AA] truncate">
                           Offers: {acc.offers.join(', ')} · Needs: {acc.needs.join(', ')}
                         </p>
                       </div>

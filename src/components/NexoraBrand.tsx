@@ -13,21 +13,21 @@ export function NexoraLogo({ compact = false }: { compact?: boolean }) {
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect width="32" height="32" rx="8" fill="#182338" />
-        <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="#796BFF" strokeOpacity="0.45" />
-        <circle cx="9.5" cy="22.5" r="2.75" fill="#35C9B5" />
-        <circle cx="9.5" cy="9.5" r="2.75" fill="#796BFF" />
-        <circle cx="22.5" cy="9.5" r="2.75" fill="#A78BFA" />
-        <circle cx="22.5" cy="22.5" r="2.75" fill="#796BFF" />
+        <rect width="32" height="32" rx="8" fill="#0F2A2E" />
+        <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="#14B8A6" strokeOpacity="0.5" />
+        <circle cx="9.5" cy="22.5" r="2.75" fill="#F59E0B" />
+        <circle cx="9.5" cy="9.5" r="2.75" fill="#14B8A6" />
+        <circle cx="22.5" cy="9.5" r="2.75" fill="#2DD4BF" />
+        <circle cx="22.5" cy="22.5" r="2.75" fill="#14B8A6" />
         <path
           d="M9.5 20V12M11.6 11.4L20.4 20.6M22.5 20V12"
-          stroke="#F4F6FC"
+          stroke="#F1F5F4"
           strokeWidth="1.9"
           strokeLinecap="round"
         />
       </svg>
       {!compact && (
-        <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-[#F4F6FC] whitespace-nowrap">
+        <span className="font-display text-lg font-bold tracking-tight text-[#0F1F1C] dark:text-[#F1F5F4] whitespace-nowrap">
           NEXORA
         </span>
       )}
@@ -36,11 +36,11 @@ export function NexoraLogo({ compact = false }: { compact?: boolean }) {
 }
 
 const AVATAR_PALETTES = [
-  'bg-[#796BFF]/18 text-[#5B4CEB] dark:text-[#A78BFA] border-[#796BFF]/30',
-  'bg-[#35C9B5]/18 text-[#0F766E] dark:text-[#35C9B5] border-[#35C9B5]/30',
-  'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
-  'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
-  'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30',
+  'bg-teal-500/15 text-teal-800 dark:text-teal-300 border-teal-500/30',
+  'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/30',
+  'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30',
+  'bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border-cyan-500/30',
+  'bg-orange-500/15 text-orange-800 dark:text-orange-300 border-orange-500/30',
 ];
 
 export function UserAvatar({
